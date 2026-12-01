@@ -23,6 +23,10 @@ def load_cfg():
     if cfg["interval"] not in MIN:
         sys.exit(f"Onbekend interval '{cfg['interval']}'. Kies uit: {', '.join(MIN)}")
     cfg.setdefault("valuta_symbool", "$")
+    if "strategie" not in cfg:   # oude config (versie 2)
+        cfg["strategie"] = "ma_cross"
+        cfg["params"] = {"snel": cfg.get("ma_snel", 20), "traag": cfg.get("ma_traag", 50),
+                         "rsi_max": cfg.get("rsi_max_bij_kopen", 70)}
     return cfg
 
 
@@ -128,9 +132,83 @@ def rsi(vals, n=14):
     return out
 
 
-def indicators(candles, cfg):
-    closes = [c["c"] for c in candles]
-    return closes, sma(closes, cfg["ma_snel"]), sma(closes, cfg["ma_traag"]), rsi(closes, cfg["rsi_periode"])
+def stdev(vals, n, means):
+    out = [None] * len(vals)
+    for i in range(n - 1, len(vals)):
+        m = means[i]
+        out[i] = math.sqrt(sum((v - m) ** 2 for v in vals[i - n + 1:i + 1]) / n)
+    return out
+
+
+STRATEGIES = {
+    # naam: standaardparameters (zelfde als in docs/engine.js)
+    "ma_cross": {"snel": 20, "traag": 50, "rsi_max": 70},
+    "rsi": {"periode": 14, "laag": 30, "hoog": 70},
+    "bollinger": {"periode": 20, "k": 2},
+    "breakout": {"in": 20, "uit": 10},
+}
+
+
+def signals(candles, cfg):
+    """Geeft per candle (koop, verkoop)-signalen van de gekozen strategie. Identiek aan engine.js."""
+    name = cfg["strategie"]
+    p = {**STRATEGIES[name], **cfg.get("params", {})}
+    c = [x["c"] for x in candles]
+    n = len(c)
+    buy, sell = [False] * n, [False] * n
+    if name == "ma_cross":
+        f, s, r = sma(c, int(p["snel"])), sma(c, int(p["traag"])), rsi(c, 14)
+        for i in range(1, n):
+            if None in (f[i], s[i], f[i - 1], s[i - 1]):
+                continue
+            ok = not p["rsi_max"] or r[i] is None or r[i] <= p["rsi_max"]
+            buy[i] = f[i - 1] <= s[i - 1] and f[i] > s[i] and ok
+            sell[i] = f[i - 1] >= s[i - 1] and f[i] < s[i]
+    elif name == "rsi":
+        r = rsi(c, int(p["periode"]))
+        for i in range(n):
+            if r[i] is not None:
+                buy[i], sell[i] = r[i] < p["laag"], r[i] > p["hoog"]
+    elif name == "bollinger":
+        per = int(p["periode"])
+        m = sma(c, per)
+        sd = stdev(c, per, m)
+        for i in range(n):
+            if m[i] is not None:
+                buy[i], sell[i] = c[i] < m[i] - p["k"] * sd[i], c[i] > m[i]
+    elif name == "breakout":
+        a, b = int(p["in"]), int(p["uit"])
+        for i in range(max(a, b), n):
+            buy[i] = c[i] > max(x["h"] for x in candles[i - a:i])
+            sell[i] = c[i] < min(x["l"] for x in candles[i - b:i])
+    else:
+        sys.exit(f"Onbekende strategie '{name}'. Kies uit: {', '.join(STRATEGIES)}")
+    return buy, sell
+
+
+def overlay(candles, cfg):
+    """Lijnen voor in de prijsgrafiek (twee gemiddelden / banden), passend bij de strategie."""
+    name, c = cfg["strategie"], [x["c"] for x in candles]
+    p = {**STRATEGIES[name], **cfg.get("params", {})}
+    if name == "ma_cross":
+        return sma(c, int(p["snel"])), sma(c, int(p["traag"])), f"MA {int(p['snel'])}", f"MA {int(p['traag'])}"
+    if name == "bollinger":
+        m = sma(c, int(p["periode"]))
+        sd = stdev(c, int(p["periode"]), m)
+        return m, [None if v is None else v - p["k"] * d for v, d in zip(m, sd)], "Midden", "Onderband"
+    if name == "breakout":
+        a, b = int(p["in"]), int(p["uit"])
+        hi = [None] * len(c); lo = [None] * len(c)
+        for i in range(max(a, b), len(c)):
+            hi[i] = max(x["h"] for x in candles[i - a:i]); lo[i] = min(x["l"] for x in candles[i - b:i])
+        return hi, lo, f"Hoogste {a}", f"Laagste {b}"
+    return [None] * len(c), [None] * len(c), "", ""
+
+
+def strategy_label(cfg):
+    p = {**STRATEGIES[cfg["strategie"]], **cfg.get("params", {})}
+    names = {"ma_cross": "MA-kruising", "rsi": "RSI", "bollinger": "Bollinger", "breakout": "Breakout"}
+    return names[cfg["strategie"]] + " (" + ", ".join(f"{k} {v}" for k, v in p.items()) + ")"
 
 
 # ---------------------------------------------------------------- portemonnee met nepgeld
@@ -183,10 +261,10 @@ class Paper:
         self.coin = self.cost = 0.0
         self.entry = None
 
-    def process(self, i, candles, closes, fast, slow, rs):
+    def process(self, i, candles, sig):
         """Neem een beslissing op afgesloten candle i en boek die."""
-        act, reason = decide(i, closes, fast, slow, rs, self.cfg, self.entry)
-        t, price = candles[i]["t"], closes[i]
+        price, t = candles[i]["c"], candles[i]["t"]
+        act, reason = decide(i, price, sig, self.cfg, self.entry)
         if self.p0 is None:
             self.p0, self.gestart = price, t
         if act == "koop":
@@ -195,8 +273,7 @@ class Paper:
             self.sell(price, t, reason)
         self.equity.append({"t": t, "v": round(self.value(price), 2), "p": round(price, 2)})
         self.equity = self.equity[-5000:]
-        self.log.append({"t": t, "prijs": round(price, 2), "actie": act or "-", "reden": reason,
-                         "rsi": rs[i] and round(rs[i], 1)})
+        self.log.append({"t": t, "prijs": round(price, 2), "actie": act or "-", "reden": reason})
         self.log = self.log[-100:]
         self.last_t = t
         return act, reason
@@ -206,24 +283,20 @@ class Paper:
 
 
 # ---------------------------------------------------------------- strategie
-def decide(i, closes, fast, slow, rs, cfg, entry):
-    """MA-crossover met RSI-filter, stop-loss en (optioneel) take-profit."""
-    if i < 1 or None in (fast[i], slow[i], fast[i - 1], slow[i - 1]):
-        return None, "te weinig data"
-    price = closes[i]
+def decide(i, price, sig, cfg, entry):
+    """Stop-loss / take-profit eerst, dan het signaal van de strategie. Identiek aan engine.js."""
+    buy, sell = sig
     if entry is not None:
         sl, tp = cfg["stop_loss_procent"], cfg["take_profit_procent"]
         if sl and price <= entry * (1 - sl / 100):
             return "verkoop", f"stop-loss ({sl}%)"
         if tp and price >= entry * (1 + tp / 100):
             return "verkoop", f"take-profit ({tp}%)"
-        if fast[i - 1] >= slow[i - 1] and fast[i] < slow[i]:
-            return "verkoop", "snelle MA kruist omlaag"
+        if sell[i]:
+            return "verkoop", "verkoopsignaal strategie"
         return None, "positie aanhouden"
-    if fast[i - 1] <= slow[i - 1] and fast[i] > slow[i]:
-        if rs[i] is not None and rs[i] > cfg["rsi_max_bij_kopen"]:
-            return None, f"kruising omhoog, maar RSI {rs[i]:.0f} te hoog"
-        return "koop", "snelle MA kruist omhoog"
+    if buy[i]:
+        return "koop", "koopsignaal strategie"
     return None, "wachten op signaal"
 
 
@@ -251,7 +324,8 @@ def stats(paper, candles, cfg):
 
 
 def snapshot(paper, candles, cfg, mode):
-    closes, fast, slow, rs = indicators(candles, cfg)
+    fast, slow, la, lb = overlay(candles, cfg)
+    rs = rsi([c["c"] for c in candles], 14)
     view = [{"t": c["t"], "c": round(c["c"], 2), "f": fast[i] and round(fast[i], 2), "s": slow[i] and round(slow[i], 2)}
             for i, c in enumerate(candles)][-300:]
     p0 = paper.p0 or candles[0]["c"]
@@ -259,8 +333,10 @@ def snapshot(paper, candles, cfg, mode):
     return {
         "modus": mode, "bron": cfg["bron"], "markt": cfg["markt"], "interval": cfg["interval"],
         "valuta": cfg["valuta_symbool"], "bijgewerkt": int(time.time() * 1000), "gestart": paper.gestart,
-        "instellingen": {k: cfg[k] for k in ("start_kapitaal", "fee_procent", "inzet_procent", "ma_snel", "ma_traag",
-                                             "rsi_max_bij_kopen", "stop_loss_procent", "take_profit_procent")},
+        "strategie": cfg["strategie"], "params": {**STRATEGIES[cfg["strategie"]], **cfg.get("params", {})},
+        "strategie_label": strategy_label(cfg), "lijnen": [la, lb],
+        "instellingen": {k: cfg[k] for k in ("start_kapitaal", "fee_procent", "inzet_procent",
+                                             "stop_loss_procent", "take_profit_procent")},
         "stats": stats(paper, candles, cfg),
         "positie": {"open": paper.coin > 0, "coin": paper.coin, "instap": paper.entry,
                     "cash": round(paper.cash, 2), "rsi": rs[-1] and round(rs[-1], 1)},
@@ -283,21 +359,22 @@ def step(cfg):
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, encoding="utf-8") as f:
             old = json.load(f)
-        if (old.get("markt"), old.get("interval"), old.get("bron")) == (cfg["markt"], cfg["interval"], cfg["bron"]):
+        if old.get("_sleutel") == wallet_key(cfg):
             saved = old.get("_wallet")
         else:
-            print("Markt/interval/bron gewijzigd: nieuwe demo-portemonnee gestart.")
+            print("Markt, interval, bron of strategie gewijzigd: nieuwe demo-portemonnee gestart.")
     paper = Paper(cfg, saved)
     candles = fetch_candles(cfg)
-    if len(candles) < cfg["ma_traag"] + 2:
+    if len(candles) < 60:
         sys.exit("Te weinig candles ontvangen.")
-    closes, fast, slow, rs = indicators(candles, cfg)
+    sig = signals(candles, cfg)
+    closes = [c["c"] for c in candles]
     new = [i for i, c in enumerate(candles) if c["t"] > paper.last_t]
     if not paper.last_t:
         new = new[-1:]          # eerste run: begin nu, niet in het verleden
     new = new[-72:]             # gemiste runs inhalen (max 72 candles)
     for i in new:
-        act, reason = paper.process(i, candles, closes, fast, slow, rs)
+        act, reason = paper.process(i, candles, sig)
         stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(candles[i]["t"] / 1000))
         print(f"[{stamp}] {cfg['valuta_symbool']}{closes[i]:,.2f}  {(act or '-').upper():8} {reason}"
               f"  waarde {cfg['valuta_symbool']}{paper.value(closes[i]):,.2f}")
@@ -305,15 +382,22 @@ def step(cfg):
         print("Geen nieuwe afgesloten candle; alleen status bijgewerkt.")
     snap = snapshot(paper, candles, cfg, "demo")
     snap["_wallet"] = paper.dump()
+    snap["_sleutel"] = wallet_key(cfg)
     write_json(STATE_FILE, snap)
 
 
-def backtest(cfg):
-    candles = fetch_candles(cfg)
-    closes, fast, slow, rs = indicators(candles, cfg)
+def wallet_key(cfg):
+    return json.dumps([cfg["bron"], cfg["markt"], cfg["interval"], cfg["strategie"],
+                       {**STRATEGIES[cfg["strategie"]], **cfg.get("params", {})},
+                       cfg["stop_loss_procent"], cfg["take_profit_procent"], cfg["start_kapitaal"]], sort_keys=True)
+
+
+def backtest(cfg, candles=None, start=1):
+    candles = candles or fetch_candles(cfg)
+    sig = signals(candles, cfg)
     paper = Paper(cfg)
-    for i in range(cfg["ma_traag"] + 1, len(candles)):
-        paper.process(i, candles, closes, fast, slow, rs)
+    for i in range(start, len(candles)):
+        paper.process(i, candles, sig)
     snap = snapshot(paper, candles, cfg, "backtest")
     snap["log"] = []
     write_json(BACKTEST_FILE, snap)
@@ -322,6 +406,7 @@ def backtest(cfg):
     print(f"Backtest {cfg['markt']} {cfg['interval']} over {len(candles)} candles (~{days:.0f} dagen): "
           f"bot {s['rendement_pct']:+.2f}% | vasthouden {s['buyhold_pct']:+.2f}% | "
           f"{s['aantal_trades']} trades | winrate {s['winrate_pct']}% | max daling -{s['max_drawdown_pct']}%")
+    return paper
 
 
 if __name__ == "__main__":

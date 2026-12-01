@@ -35,6 +35,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Historische data uit cache halen
+        uses: actions/cache@v4
+        with:
+          path: docs/data/history_*.json
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+
+      - name: Historische data bijwerken (voor het lab)
+        run: python bot/history.py
+        continue-on-error: true
+
       - name: Reset demo-portemonnee
         if: ${{ inputs.reset }}
         run: rm -f docs/data/state.json
@@ -42,14 +53,11 @@ jobs:
       - name: Bot-stap (nieuwe candles verwerken)
         run: python bot/bot.py step
 
-      - name: Backtest bijwerken
-        run: python bot/bot.py backtest
-
       - name: Resultaten opslaan in repo
         run: |
           git config user.name "paper-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data
+          git add docs/data/state.json
           if ! git diff --cached --quiet; then
             git commit -m "Bot-update $(date -u +'%Y-%m-%d %H:%M UTC')"
             git pull --rebase --autostash

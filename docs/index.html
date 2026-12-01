@@ -13,206 +13,433 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>PaperBot</title>
 <style>
-:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--ink:#e8ecf1;--mute:#8a94a3;--up:#2fbf71;--down:#ef5a5a;--fast:#f2b84b;--slow:#6aa8ff;--eq:#2fbf71;--bh:#8a94a3}
+:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--ink:#e8ecf1;--mute:#8a94a3;--up:#2fbf71;--down:#ef5a5a;--fast:#f2b84b;--slow:#6aa8ff;--eq:#2fbf71;--bh:#8a94a3;--warn:#f2b84b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
 main{max-width:1200px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:6px;padding:3px 10px;border:1px solid var(--line)}.st i{width:8px;height:8px;border-radius:50%;background:var(--mute)}.st.ok i{background:var(--up)}.st.bad{color:#f2d27a}.st.bad i{background:#f2b84b}
-button.ref{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font:inherit;cursor:pointer}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 h1{font-size:22px;margin:0}
 .paper{background:#3a2f12;color:#f2d27a;border:1px solid #6b5520;border-radius:6px;padding:3px 10px;font-size:13px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:6px;padding:3px 10px;border:1px solid var(--line)}.st i{width:8px;height:8px;border-radius:50%;background:var(--mute)}.st.ok i{background:var(--up)}.st.bad{color:#f2d27a}.st.bad i{background:var(--warn)}
 .tabs{display:flex;gap:6px}
-.tabs button{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;min-height:44px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}
+.tabs button{background:var(--card);color:var(--mute);border:1px solid var(--line);padding:0 16px}
 .tabs button.on{color:var(--ink);border-color:var(--slow)}
+.btn{background:var(--slow);color:#0b1220;border:0;padding:0 18px;font-weight:600}.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--slow);outline-offset:2px}
 .sub{color:var(--mute);font-size:13px;margin:6px 0 16px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.kpi .l{color:var(--mute);font-size:13px}
-.kpi .v{font-size:22px;font-weight:650;white-space:nowrap}
+.kpi .l{color:var(--mute);font-size:13px}.kpi .v{font-size:22px;font-weight:650;white-space:nowrap}
 .pos{color:var(--up)}.neg{color:var(--down)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
-.card h2{font-size:15px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card h2{font-size:15px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .leg{font-weight:400;color:var(--mute);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
 .leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
-.fig{position:relative;height:320px}.fig.sm{height:220px}
+.fig{position:relative;height:320px}.fig.sm{height:240px}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;text-align:right;white-space:nowrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;text-align:right}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{color:var(--mute);font-weight:500}th:first-child,td:first-child,td.r{text-align:left}
 .empty{color:var(--mute);padding:30px 0;text-align:center}
 .tag{border-radius:5px;padding:1px 7px;font-size:12px}.tag.koop{background:#143524;color:var(--up)}.tag.verkoop{background:#3a1818;color:var(--down)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+select,input{font:16px system-ui;background:#0f1216;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.note{color:var(--mute);font-size:13px;margin:8px 0 0}
+.verdict{border-radius:8px;padding:10px 12px;margin-top:12px;font-size:14px;border:1px solid var(--line)}
+.verdict.good{background:#12291d;border-color:#1f5137}.verdict.bad{background:#2e1616;border-color:#5a2525}.verdict.meh{background:#2d2612;border-color:#5a4a1f}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.split .kpi .v{font-size:18px}
+.res h3{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 6px}
+.res dl{font-size:14px}
+tr.pick{cursor:pointer}tr.pick:hover td{background:#1d222a}tr.sel td{background:#1a2433}
+pre{background:#0f1216;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;margin:8px 0 0}
+a{color:var(--slow)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:var(--slow);width:0}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div><h1 id="title">Paper-trading dashboard</h1><div class="sub" id="sub">Laden…</div></div>
+  <div><h1 id="title">PaperBot</h1><div class="sub" id="sub">Laden…</div></div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <span class="st" id="st"><i></i><span>…</span></span><span class="paper">Nepgeld — geen echte orders</span>
-    <div class="tabs"><button id="tDemo" class="on">Live demo</button><button id="tBt">Backtest</button></div>
+    <span class="st" id="st"><i></i><span>…</span></span>
+    <span class="paper">Nepgeld — geen echte orders</span>
+    <div class="tabs"><button id="tDemo" class="on">Live demo</button><button id="tLab">Strategie-lab</button></div>
   </div>
 </header>
 
-<div id="msg" class="empty" hidden></div>
-<div id="content">
-<section class="kpis" id="kpis"></section>
-
-<div class="card">
-  <h2>Prijs <span class="leg"><span><i style="background:var(--ink)"></i>Koers</span><span><i style="background:var(--fast)"></i>MA snel</span><span><i style="background:var(--slow)"></i>MA traag</span><span style="color:var(--up)">▲ koop</span><span style="color:var(--down)">▼ verkoop</span></span></h2>
-  <div class="fig"><canvas id="cPrice"></canvas></div>
-</div>
-
-<div class="grid2">
-  <div class="card">
-    <h2>Portefeuille vs gewoon vasthouden <span class="leg"><span><i style="background:var(--eq)"></i>Bot</span><span><i style="background:var(--bh)"></i>Vasthouden</span></span></h2>
-    <div class="fig sm"><canvas id="cEq"></canvas></div>
+<!-- ============ LIVE DEMO ============ -->
+<section id="demo">
+  <div id="msg" class="empty" hidden></div>
+  <div id="content">
+    <section class="kpis" id="kpis"></section>
+    <div class="card">
+      <h2>Prijs <span class="leg"><span><i style="background:var(--ink)"></i>Koers</span><span><i style="background:var(--fast)"></i><b id="la" style="font-weight:400">Lijn 1</b></span><span><i style="background:var(--slow)"></i><b id="lb" style="font-weight:400">Lijn 2</b></span><span style="color:var(--up)">▲ koop</span><span style="color:var(--down)">▼ verkoop</span></span></h2>
+      <div class="fig"><canvas id="cPrice"></canvas></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Portefeuille vs gewoon vasthouden <span class="leg"><span><i style="background:var(--eq)"></i>Bot</span><span><i style="background:var(--bh)"></i>Vasthouden</span></span></h2>
+        <div class="fig sm"><canvas id="cEq"></canvas></div>
+      </div>
+      <div class="card"><h2>Positie &amp; instellingen</h2><dl id="pos"></dl></div>
+    </div>
+    <div class="card">
+      <h2>Wat de bot deed (laatste checks)</h2>
+      <div class="scroll"><table><thead><tr><th>Candle</th><th>Prijs</th><th>Actie</th><th>Reden</th></tr></thead><tbody id="log"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Trades</h2>
+      <div class="scroll"><table><thead><tr><th>Tijd</th><th>Type</th><th>Prijs</th><th>Bedrag</th><th>Fee</th><th>Winst</th><th>Reden</th></tr></thead><tbody id="trades"></tbody></table></div>
+    </div>
   </div>
+</section>
+
+<!-- ============ STRATEGIE-LAB ============ -->
+<section id="lab" hidden>
   <div class="card">
-    <h2>Positie &amp; instellingen</h2>
-    <dl id="pos"></dl>
+    <h2>Strategie testen op historische BTC/USD-data</h2>
+    <div class="form" id="form">
+      <label>Strategie<select id="fStrat"></select></label>
+      <label>Timeframe<select id="fTf"><option value="1h">1 uur</option><option value="4h">4 uur</option><option value="1d">1 dag</option></select></label>
+      <label>Periode<select id="fPer"><option value="182">Laatste 6 maanden</option><option value="365" selected>Laatste jaar</option><option value="730">Laatste 2 jaar</option><option value="1095">Laatste 3 jaar</option><option value="0">Alles</option></select></label>
+      <label>Test-deel (ongezien)<select id="fTest"><option value="0.2">Laatste 20%</option><option value="0.3" selected>Laatste 30%</option><option value="0.4">Laatste 40%</option></select></label>
+      <label>Stop-loss %<input id="fSl" type="number" min="0" step="0.5" value="5" inputmode="decimal"></label>
+      <label>Take-profit %<input id="fTp" type="number" min="0" step="0.5" value="0" inputmode="decimal"></label>
+      <label>Fee per order %<input id="fFee" type="number" min="0" step="0.05" value="0.25" inputmode="decimal"></label>
+      <label>Optimaliseer op<select id="fScore"><option value="ret">Rendement</option><option value="calmar">Rendement ÷ max. daling</option></select></label>
+    </div>
+    <p class="note" id="stratInfo"></p>
+    <div class="form" id="params" style="margin-top:10px"></div>
+    <div class="row">
+      <button class="btn" id="bRun">Backtest</button>
+      <button class="btn alt" id="bOpt">Zoek beste instellingen</button>
+      <span class="note" id="dataInfo" style="margin:0">Data laden…</span>
+    </div>
+    <div class="prog" id="prog" hidden><i></i></div>
   </div>
-</div>
 
-<div class="card" id="logCard">
-  <h2>Wat de bot deed (laatste checks)</h2>
-  <div class="scroll"><table><thead><tr><th>Candle</th><th>Prijs</th><th>RSI</th><th>Actie</th><th>Reden</th></tr></thead><tbody id="log"></tbody></table></div>
-</div>
-
-<div class="card">
-  <h2>Trades</h2>
-  <div class="scroll"><table><thead><tr><th>Tijd</th><th>Type</th><th>Prijs</th><th>Bedrag</th><th>Fee</th><th>Winst</th><th>Reden</th></tr></thead><tbody id="trades"></tbody></table></div>
-</div>
-</div>
+  <div id="labOut" hidden>
+    <div class="card res">
+      <h2 id="resTitle">Resultaat</h2>
+      <div class="split">
+        <div><h3 id="trTitle">Training</h3><dl id="trRes"></dl></div>
+        <div><h3 id="teTitle">Test (ongezien)</h3><dl id="teRes"></dl></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="card">
+      <h2>Portefeuille over de hele periode <span class="leg"><span><i style="background:var(--eq)"></i>Bot</span><span><i style="background:var(--bh)"></i>Vasthouden</span><span>grijs vlak = testdeel</span></span></h2>
+      <div class="fig sm"><canvas id="cLab"></canvas></div>
+    </div>
+    <div class="card" id="optCard" hidden>
+      <h2>Beste instellingen (gesorteerd op training) <span class="leg" id="optInfo"></span></h2>
+      <div class="scroll"><table><thead><tr><th>Instellingen</th><th>Test</th><th>Vasth. test</th><th>Training</th><th>SL</th><th>Trades</th><th>Max daling</th></tr></thead><tbody id="optBody"></tbody></table></div>
+      <p class="note">Tik op een rij om die instellingen te bekijken. Kijk vooral naar de kolom <b>Test</b>: die periode heeft de optimalisatie nooit gezien.</p>
+    </div>
+    <div class="card">
+      <h2>Deze instellingen gebruiken in de bot</h2>
+      <p class="note" style="margin-top:0">Kopieer dit en plak het als volledige inhoud van <code>config.json</code>. De bot start dan een nieuwe demo-portemonnee met deze strategie.</p>
+      <pre id="cfgOut"></pre>
+      <div class="row"><button class="btn alt" id="bCopy">Kopieer</button><a id="editLink" href="#" target="_blank" rel="noopener">config.json bewerken op GitHub</a><span class="note" id="copyMsg" style="margin:0"></span></div>
+    </div>
+  </div>
+</section>
 </main>
+
+<script src="engine.js"></script>
 <script>
 {
-let tab = 'demo', data = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CUR = '$';
-const eur = v => v == null ? '—' : (v < 0 ? '−' : '') + CUR + Math.abs(Number(v)).toLocaleString('nl-NL', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-const pct = v => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toLocaleString('nl-NL', {maximumFractionDigits: 2}) + '%';
+const nf = (v, d = 2) => Number(v).toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d});
+const eur = v => v == null ? '—' : (v < 0 ? '−' : '') + CUR + nf(Math.abs(v));
+const pct = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), Math.abs(v) >= 100 ? 0 : 1) + '%';
 const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
 const dt = t => new Date(t).toLocaleString('nl-NL', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+const dd = t => new Date(t).toLocaleDateString('nl-NL', {day: 'numeric', month: 'short', year: 'numeric'});
+const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 
-async function load() {
-  const f = tab === 'demo' ? 'data/state.json' : 'data/backtest.json';
-  try {
-    const r = await fetch(f + '?' + Date.now());
-    if (!r.ok) throw 0;
-    data = await r.json();
-    $('msg').hidden = true; $('content').hidden = false;
-    render();
-  } catch (e) {
-    data = null; $('content').hidden = true; $('msg').hidden = false;
-    $('msg').textContent = tab === 'demo'
-      ? 'Nog geen data. De bot draait elk uur via GitHub Actions — de eerste run kan een paar minuten duren.'
-      : 'Nog geen backtest-data.';
-  }
-}
-
-function render() {
-  const d = data, s = d.stats, p = d.positie, st = d.instellingen;
-  CUR = d.valuta || '$';
-  $('title').textContent = `${d.markt} · ${d.interval}`;
-  const age = (Date.now() - d.bijgewerkt) / 60000, ok = age < 150;
-  $('st').className = 'st ' + (d.modus !== 'demo' ? '' : ok ? 'ok' : 'bad');
-  $('st').lastElementChild.textContent = d.modus !== 'demo' ? 'Backtest' : ok ? 'Bot actief' : 'Geen update sinds ' + Math.round(age / 60) + ' uur';
-  $('sub').textContent = (d.modus === 'demo' ? (d.gestart ? 'Demo sinds ' + dt(d.gestart) : 'Live demo') : 'Backtest op recente historie') + ` · bron: ${d.bron}` +
-    (d.bron === 'simulatie' ? ' (NEPKOERS)' : '') + ` · bijgewerkt ${dt(d.bijgewerkt)}`;
-  const k = [
-    ['Waarde portefeuille', eur(s.waarde), ''],
-    ['Rendement bot', pct(s.rendement_pct), cls(s.rendement_pct)],
-    ['Gewoon vasthouden', pct(s.buyhold_pct), cls(s.buyhold_pct)],
-    ['Winrate', s.winrate_pct == null ? '—' : s.winrate_pct + '%', ''],
-    ['Trades', s.aantal_trades, ''],
-    ['Max. daling', s.max_drawdown_pct ? pct(-s.max_drawdown_pct) : '0%', s.max_drawdown_pct ? 'neg' : ''],
-    ['Betaalde fees', eur(s.fees), ''],
-  ];
-  $('kpis').innerHTML = k.map(([l, v, c]) => `<div class="kpi"><div class="l">${l}</div><div class="v ${c}">${esc(v)}</div></div>`).join('');
-  const rows = [
-    ['Status', p.open ? 'In positie' : 'Geen positie (cash)'],
-    ['Huidige prijs', eur(s.laatste_prijs)],
-    ['Instapprijs', p.instap ? eur(p.instap) : '—'],
-    ['Cash', eur(p.cash)],
-    ['RSI', p.rsi ?? '—'],
-    ['Laatste beslissing', d.laatste_beslissing || '—'],
-    ['Strategie', `MA ${st.ma_snel}/${st.ma_traag}, RSI < ${st.rsi_max_bij_kopen}`],
-    ['Stop-loss / take-profit', `${st.stop_loss_procent || '—'}% / ${st.take_profit_procent || '—'}%`],
-    ['Fee per order', st.fee_procent + '%'],
-  ];
-  $('pos').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
-  const lg = [...(d.log || [])].reverse().slice(0, 12);
-  $('logCard').hidden = d.modus !== 'demo';
-  $('log').innerHTML = lg.length ? lg.map(l => `<tr><td>${dt(l.t)}</td><td>${eur(l.prijs)}</td><td>${esc(l.rsi ?? '—')}</td><td>${l.actie === '-' ? '—' : `<span class="tag ${esc(l.actie)}">${esc(l.actie)}</span>`}</td><td class="r">${esc(l.reden)}</td></tr>`).join('')
-    : `<tr><td colspan="5" class="empty">Nog geen checks.</td></tr>`;
-  const tr = [...d.trades].reverse();
-  $('trades').innerHTML = tr.length ? tr.map(t => `<tr><td>${dt(t.t)}</td><td><span class="tag ${t.type}">${t.type}</span></td>
-    <td>${eur(t.prijs)}</td><td>${eur(t.bedrag)}</td><td>${eur(t.fee)}</td>
-    <td class="${cls(t.winst)}">${t.winst == null ? '' : eur(t.winst) + ' (' + pct(t.winst_pct) + ')'}</td><td class="r">${esc(t.reden)}</td></tr>`).join('')
-    : `<tr><td colspan="7" class="empty">Nog geen trades — de bot wacht op een signaal.</td></tr>`;
-  draw();
-}
-
+/* ---------- grafiek ---------- */
 function setup(c) {
   const r = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
   c.width = W * r; c.height = H * r;
   const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
   return [x, W, H];
 }
-function lineChart(c, n, series, yfmt, markers) {
+function lineChart(c, n, series, yfmt, opt = {}) {
   const [x, W, H] = setup(c);
-  const pl = 8, pr = 64, pt = 10, pb = 22;
+  if (!n) return;
+  const pl = 8, pr = W < 420 ? 52 : 64, pt = 10, pb = 22;
   let lo = Infinity, hi = -Infinity;
   series.forEach(s => s.v.forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
   if (!isFinite(lo)) return;
   const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
   const X = i => pl + (W - pl - pr) * (n <= 1 ? 0 : i / (n - 1));
   const Y = v => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo));
-  const cs = getComputedStyle(document.documentElement), col = k => cs.getPropertyValue(k).trim();
-  x.font = '12px system-ui'; x.fillStyle = col('--mute'); x.strokeStyle = col('--line'); x.lineWidth = 1;
+  if (opt.shadeFrom != null) { x.fillStyle = 'rgba(138,148,163,.12)'; x.fillRect(X(opt.shadeFrom), pt, W - pr - X(opt.shadeFrom), H - pt - pb); }
+  x.font = '12px system-ui'; x.fillStyle = css('--mute'); x.strokeStyle = css('--line'); x.lineWidth = 1;
   for (let g = 0; g <= 4; g++) {
     const v = lo + (hi - lo) * g / 4, y = Y(v);
     x.beginPath(); x.moveTo(pl, y); x.lineTo(W - pr, y); x.stroke();
     x.fillText(yfmt(v), W - pr + 6, y + 4);
   }
+  if (opt.xlab) { x.fillText(opt.xlab[0], pl, H - 5); const w = x.measureText(opt.xlab[1]).width; x.fillText(opt.xlab[1], W - pr - w, H - 5); }
+  const step = Math.max(1, Math.floor(n / (W * 2)));
   series.forEach(s => {
-    x.strokeStyle = col(s.c); x.lineWidth = s.w || 1.5; x.beginPath(); let on = false;
-    s.v.forEach((v, i) => { if (v == null) { on = false; return; } on ? x.lineTo(X(i), Y(v)) : x.moveTo(X(i), Y(v)); on = true; });
+    x.strokeStyle = css(s.c); x.lineWidth = s.w || 1.5; x.beginPath(); let on = false;
+    for (let i = 0; i < n; i += (i + step < n ? step : 1)) { const v = s.v[i]; if (v == null) { on = false; continue; } on ? x.lineTo(X(i), Y(v)) : x.moveTo(X(i), Y(v)); on = true; }
     x.stroke();
   });
-  (markers || []).forEach(m => {
+  (opt.markers || []).forEach(m => {
     const px = X(m.i), py = Y(m.v), up = m.type === 'koop';
-    x.fillStyle = col(up ? '--up' : '--down'); x.beginPath();
+    x.fillStyle = css(up ? '--up' : '--down'); x.beginPath();
     if (up) { x.moveTo(px, py + 6); x.lineTo(px - 6, py + 16); x.lineTo(px + 6, py + 16); }
     else { x.moveTo(px, py - 6); x.lineTo(px - 6, py - 16); x.lineTo(px + 6, py - 16); }
     x.fill();
   });
-  return {X, Y};
 }
-function draw() {
-  if (!data) return;
-  const cd = data.candles, idx = new Map(cd.map((c, i) => [c.t, i]));
-  const short = v => v >= 1000 ? Math.round(v).toLocaleString('nl-NL') : v.toLocaleString('nl-NL', {maximumFractionDigits: 4});
-  const mk = data.trades.filter(t => idx.has(t.t)).map(t => ({i: idx.get(t.t), v: t.prijs, type: t.type}));
-  lineChart($('cPrice'), cd.length, [
-    {v: cd.map(c => c.c), c: '--ink', w: 1.4}, {v: cd.map(c => c.f), c: '--fast'}, {v: cd.map(c => c.s), c: '--slow'}
-  ], short, mk);
-  const eq = data.equity;
-  if (eq.length) lineChart($('cEq'), eq.length, [{v: eq.map(e => e.bh), c: '--bh', w: 1.2}, {v: eq.map(e => e.v), c: '--eq', w: 2}], v => CUR + Math.round(v).toLocaleString('nl-NL'));
-  else setup($('cEq'));
+const short = v => Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('nl-NL') : v.toLocaleString('nl-NL', {maximumFractionDigits: 2});
+
+/* ---------- tabs ---------- */
+let tab = 'demo';
+function show(t) {
+  tab = t;
+  $('tDemo').classList.toggle('on', t === 'demo'); $('tLab').classList.toggle('on', t === 'lab');
+  $('demo').hidden = t !== 'demo'; $('lab').hidden = t !== 'lab';
+  if (t === 'demo') loadDemo(); else { $('sub').textContent = 'Strategie-lab · historische BTC/USD-data (Coinbase)'; initLab(); }
+  try { history.replaceState(null, '', t === 'lab' ? '#lab' : '#'); } catch (e) {}
+}
+$('tDemo').onclick = () => show('demo');
+$('tLab').onclick = () => show('lab');
+
+/* ---------- live demo ---------- */
+let demo = null;
+async function loadDemo() {
+  try {
+    const r = await fetch('data/state.json?' + Date.now());
+    if (!r.ok) throw 0;
+    demo = await r.json();
+    $('msg').hidden = true; $('content').hidden = false;
+    renderDemo();
+  } catch (e) {
+    demo = null; $('content').hidden = true; $('msg').hidden = false;
+    $('msg').textContent = 'Nog geen data. De bot draait elk uur via GitHub Actions — de eerste run kan een paar minuten duren.';
+  }
+}
+function renderDemo() {
+  const d = demo, s = d.stats, p = d.positie, st = d.instellingen;
+  CUR = d.valuta || '$';
+  const age = (Date.now() - d.bijgewerkt) / 60000, ok = age < 150;
+  $('st').className = 'st ' + (ok ? 'ok' : 'bad');
+  $('st').lastElementChild.textContent = ok ? 'Bot actief' : 'Geen update sinds ' + Math.round(age / 60) + ' uur';
+  $('title').textContent = `${d.markt} · ${d.interval}`;
+  $('sub').textContent = (d.gestart ? 'Demo sinds ' + dt(d.gestart) : 'Live demo') + ` · bron: ${d.bron}` +
+    (d.bron === 'simulatie' ? ' (NEPKOERS)' : '') + ` · bijgewerkt ${dt(d.bijgewerkt)}`;
+  const k = [
+    ['Waarde portefeuille', eur(s.waarde), ''], ['Rendement bot', pct(s.rendement_pct), cls(s.rendement_pct)],
+    ['Gewoon vasthouden', pct(s.buyhold_pct), cls(s.buyhold_pct)], ['Winrate', s.winrate_pct == null ? '—' : s.winrate_pct + '%', ''],
+    ['Trades', s.aantal_trades, ''], ['Max. daling', s.max_drawdown_pct ? pct(-s.max_drawdown_pct) : '0%', s.max_drawdown_pct ? 'neg' : ''],
+    ['Betaalde fees', eur(s.fees), ''],
+  ];
+  $('kpis').innerHTML = k.map(([l, v, c]) => `<div class="kpi"><div class="l">${l}</div><div class="v ${c}">${esc(v)}</div></div>`).join('');
+  const lines = d.lijnen || ['Lijn 1', 'Lijn 2'];
+  $('la').textContent = lines[0] || '—'; $('lb').textContent = lines[1] || '—';
+  const rows = [
+    ['Status', p.open ? 'In positie' : 'Geen positie (cash)'], ['Huidige prijs', eur(s.laatste_prijs)],
+    ['Instapprijs', p.instap ? eur(p.instap) : '—'], ['Cash', eur(p.cash)], ['RSI (14)', p.rsi ?? '—'],
+    ['Laatste beslissing', d.laatste_beslissing || '—'], ['Strategie', d.strategie_label || '—'],
+    ['Stop-loss / take-profit', `${st.stop_loss_procent || '—'}% / ${st.take_profit_procent || '—'}%`], ['Fee per order', st.fee_procent + '%'],
+  ];
+  $('pos').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  const lg = [...(d.log || [])].reverse().slice(0, 12);
+  $('log').innerHTML = lg.length ? lg.map(l => `<tr><td>${dt(l.t)}</td><td>${eur(l.prijs)}</td><td>${l.actie === '-' ? '—' : `<span class="tag ${esc(l.actie)}">${esc(l.actie)}</span>`}</td><td class="r">${esc(l.reden)}</td></tr>`).join('')
+    : `<tr><td colspan="4" class="empty">Nog geen checks.</td></tr>`;
+  const tr = [...d.trades].reverse();
+  $('trades').innerHTML = tr.length ? tr.map(t => `<tr><td>${dt(t.t)}</td><td><span class="tag ${esc(t.type)}">${esc(t.type)}</span></td>
+    <td>${eur(t.prijs)}</td><td>${eur(t.bedrag)}</td><td>${eur(t.fee)}</td>
+    <td class="${cls(t.winst)}">${t.winst == null ? '' : eur(t.winst) + ' (' + pct(t.winst_pct) + ')'}</td><td class="r">${esc(t.reden)}</td></tr>`).join('')
+    : `<tr><td colspan="7" class="empty">Nog geen trades — de bot wacht op een signaal.</td></tr>`;
+  drawDemo();
+}
+function drawDemo() {
+  if (!demo || tab !== 'demo') return;
+  const cd = demo.candles, idx = new Map(cd.map((c, i) => [c.t, i]));
+  const mk = demo.trades.filter(t => idx.has(t.t)).map(t => ({i: idx.get(t.t), v: t.prijs, type: t.type}));
+  lineChart($('cPrice'), cd.length, [{v: cd.map(c => c.c), c: '--ink', w: 1.4}, {v: cd.map(c => c.f), c: '--fast'}, {v: cd.map(c => c.s), c: '--slow'}], short, {markers: mk});
+  const eq = demo.equity;
+  lineChart($('cEq'), eq.length, [{v: eq.map(e => e.bh), c: '--bh', w: 1.2}, {v: eq.map(e => e.v), c: '--eq', w: 2}], v => CUR + Math.round(v).toLocaleString('nl-NL'));
 }
 
-$('tDemo').onclick = () => { tab = 'demo'; $('tDemo').classList.add('on'); $('tBt').classList.remove('on'); load(); };
-$('tBt').onclick = () => { tab = 'bt'; $('tBt').classList.add('on'); $('tDemo').classList.remove('on'); load(); };
-const ro = new ResizeObserver(() => draw()); ro.observe($('cPrice'));
-load(); setInterval(() => { if (tab === 'demo') load(); }, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+/* ---------- strategie-lab ---------- */
+const E = window.Engine, S = E.STRATEGIES;
+let hist = {}, cd = null, cdKey = '', labReady = false, lastRun = null, optRows = [];
+$('fStrat').innerHTML = Object.entries(S).map(([k, s]) => `<option value="${k}">${s.naam}</option>`).join('');
+
+function renderParams(values) {
+  const s = S[$('fStrat').value], v = {...s.params, ...(values || {})};
+  $('stratInfo').textContent = s.uitleg;
+  $('params').innerHTML = Object.keys(s.params).map(k => `<label>${esc(s.labels[k])}<input data-p="${k}" type="number" step="any" inputmode="decimal" value="${v[k]}"></label>`).join('');
+}
+$('fStrat').onchange = () => { renderParams(); saveForm(); };
+function readParams() { const o = {}; $('params').querySelectorAll('input').forEach(i => o[i.dataset.p] = Number(i.value)); return o; }
+const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
+function labCfg(params, sl) {
+  return {strategie: $('fStrat').value, params: params || readParams(), start_kapitaal: 1000, inzet_procent: 100,
+    fee_procent: num('fFee', 0.25), stop_loss_procent: sl ?? num('fSl', 0), take_profit_procent: num('fTp', 0)};
+}
+function saveForm() { try { localStorage.setItem('lab', JSON.stringify({s: $('fStrat').value, tf: $('fTf').value, per: $('fPer').value, test: $('fTest').value, sl: $('fSl').value, tp: $('fTp').value, fee: $('fFee').value, sc: $('fScore').value, p: readParams()})); } catch (e) {} }
+function loadForm() {
+  try {
+    const f = JSON.parse(localStorage.getItem('lab') || 'null'); if (!f) return renderParams();
+    $('fStrat').value = f.s; $('fTf').value = f.tf; $('fPer').value = f.per; $('fTest').value = f.test;
+    $('fSl').value = f.sl; $('fTp').value = f.tp; $('fFee').value = f.fee; $('fScore').value = f.sc; renderParams(f.p);
+  } catch (e) { renderParams(); }
+}
+$('form').addEventListener('change', saveForm); $('params').addEventListener('change', saveForm);
+
+async function getHist(iv) {
+  if (hist[iv]) return hist[iv];
+  const r = await fetch(`data/history_${iv}.json?` + Math.floor(Date.now() / 3.6e6));
+  if (!r.ok) throw new Error('Historische data nog niet beschikbaar');
+  const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('dataInfo').textContent = `Data laden… ${(got / 1e6).toFixed(1)} MB` + (total ? ` van ${(total / 1e6).toFixed(1)}` : ''); }
+  const j = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  return hist[iv] = j;
+}
+function columnar(rows) { return {t: rows.map(r => r[0] * 1000), o: rows.map(r => r[1]), h: rows.map(r => r[2]), l: rows.map(r => r[3]), c: rows.map(r => r[4])}; }
+function aggregate(rows, sec) {
+  const out = []; let cur = null;
+  for (const r of rows) {
+    const b = Math.floor(r[0] / sec) * sec;
+    if (!cur || cur[0] !== b) { if (cur) out.push(cur); cur = [b, r[1], r[2], r[3], r[4]]; }
+    else { cur[2] = Math.max(cur[2], r[2]); cur[3] = Math.min(cur[3], r[3]); cur[4] = r[4]; }
+  }
+  if (cur) out.push(cur);
+  return out.slice(0, -1).concat(out.length && rows.length && (rows[rows.length - 1][0] + 3600) % sec === 0 ? out.slice(-1) : []);
+}
+async function dataset() {
+  const tf = $('fTf').value;
+  if (cdKey === tf && cd) return cd;
+  const h = await getHist(tf === '1d' ? '1d' : '1h');
+  cd = columnar(tf === '4h' ? aggregate(h.c, 14400) : h.c); cdKey = tf; E.resetCache();
+  return cd;
+}
+function range(d) {
+  const days = +$('fPer').value, n = d.t.length, last = d.t[n - 1];
+  let a = days ? d.t.findIndex(t => t >= last - days * 864e5) : 0;
+  a = Math.max(a, 1);
+  const b = n - 1, s = a + Math.floor((b - a + 1) * (1 - +$('fTest').value));
+  return {a, s, b};
+}
+async function initLab() {
+  if (labReady) return;
+  labReady = true; loadForm();
+  try { await dataset(); infoData(); }
+  catch (e) { $('dataInfo').textContent = e.message + ' — wacht op de volgende run van de bot (max. 1 uur).'; labReady = false; }
+}
+function infoData() { const d = cd; $('dataInfo').textContent = `${d.t.length.toLocaleString('nl-NL')} candles · ${dd(d.t[0])} t/m ${dd(d.t[d.t.length - 1])}`; }
+$('fTf').addEventListener('change', async () => { try { await dataset(); infoData(); } catch (e) { $('dataInfo').textContent = e.message; } });
+
+function resList(r) {
+  return [['Rendement bot', `<b class="${cls(r.rendement)}">${pct(r.rendement)}</b>`], ['Vasthouden', `<span class="${cls(r.vasthouden)}">${pct(r.vasthouden)}</span>`],
+    ['Trades', r.trades], ['Winrate', r.winrate == null ? '—' : nf(r.winrate, 0) + '%'], ['Max. daling', `<span class="neg">${pct(-r.maxdd)}</span>`],
+    ['In de markt', nf(r.blootstelling, 0) + '%'], ['Fees', '$' + nf(r.fees)]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+function verdict(tr, te) {
+  if (te.trades === 0) return ['meh', 'Geen trades in de testperiode — te weinig om iets over te zeggen.'];
+  const beatTest = te.rendement > te.vasthouden, beatTrain = tr.rendement > tr.vasthouden;
+  if (beatTrain && beatTest && te.rendement > 0) return ['good', 'Houdt stand: deze instellingen verslaan gewoon vasthouden óók in de testperiode die ze nooit gezien hebben. Een goed teken — test hem nu live in de demo.'];
+  if (beatTrain && beatTest) return ['meh', 'Verliest in de testperiode minder dan vasthouden, maar maakt nog steeds verlies. Beschermend in een dalende markt, geen winstmachine.'];
+  if (beatTrain && !beatTest) return ['bad', 'Waarschijnlijk overfit: werkt op de training, maar niet op de ongeziene testperiode. Niet gebruiken.'];
+  if (!beatTrain && beatTest) return ['meh', 'Wisselend: zwak op de training, beter in de test. Kan geluk zijn — probeer een langere periode.'];
+  return ['bad', 'Verslaat gewoon vasthouden niet. Dan voegt de bot niets toe.'];
+}
+function showResult(cfg) {
+  const d = cd, {a, s, b} = range(d);
+  const tr = E.run(d, cfg, a, s - 1), te = E.run(d, cfg, s, b), full = E.run(d, cfg, a, b, true);
+  lastRun = cfg;
+  $('labOut').hidden = false;
+  $('resTitle').textContent = `${S[cfg.strategie].naam} · ${$('fTf').selectedOptions[0].text} · ` + Object.entries(cfg.params).map(([k, v]) => `${k} ${v}`).join(', ') + ` · SL ${cfg.stop_loss_procent}%`;
+  $('trTitle').textContent = `Training · ${dd(d.t[a])} – ${dd(d.t[s - 1])}`;
+  $('teTitle').textContent = `Test (ongezien) · ${dd(d.t[s])} – ${dd(d.t[b])}`;
+  $('trRes').innerHTML = resList(tr); $('teRes').innerHTML = resList(te);
+  const [k, txt] = verdict(tr, te); $('verdict').className = 'verdict ' + k; $('verdict').textContent = txt;
+  labChart = {eq: full.equity, bh: d.c.slice(a, b + 1).map(c => 1000 * c / d.c[a]), split: s - a, xl: [dd(d.t[a]), dd(d.t[b])]};
+  drawLab();
+  const base = demo || {};
+  const conf = {bron: base.bron && base.bron !== 'simulatie' ? base.bron : 'kraken', markt: 'BTC-USD', valuta_symbool: '$', interval: $('fTf').value,
+    start_kapitaal: base.instellingen?.start_kapitaal ?? 1000, fee_procent: cfg.fee_procent, inzet_procent: base.instellingen?.inzet_procent ?? 100,
+    strategie: cfg.strategie, params: cfg.params, stop_loss_procent: cfg.stop_loss_procent, take_profit_procent: cfg.take_profit_procent};
+  $('cfgOut').textContent = JSON.stringify(conf, null, 2);
+  $('copyMsg').textContent = '';
+}
+let labChart = null;
+function drawLab() {
+  if (!labChart || tab !== 'lab') return;
+  const L = labChart;
+  lineChart($('cLab'), L.eq.length, [{v: L.bh, c: '--bh', w: 1.2}, {v: L.eq, c: '--eq', w: 2}], v => '$' + Math.round(v).toLocaleString('nl-NL'), {shadeFrom: L.split, xlab: L.xl});
+}
+$('bRun').onclick = async () => {
+  try { await dataset(); } catch (e) { $('dataInfo').textContent = e.message; return; }
+  $('optCard').hidden = true; showResult(labCfg());
+  $('labOut').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+};
+$('bOpt').onclick = async () => {
+  try { await dataset(); } catch (e) { $('dataInfo').textContent = e.message; return; }
+  const key = $('fStrat').value, s = S[key], d = cd, {a, s: sp, b} = range(d);
+  const slList = [...new Set([0, 3, 5, 10, num('fSl', 0)])].sort((x, y) => x - y);
+  const list = E.combos(s.grid, s.valid).flatMap(p => slList.map(sl => ({p, sl})));
+  const score = $('fScore').value;
+  $('bOpt').disabled = $('bRun').disabled = true; $('prog').hidden = false;
+  const res = [];
+  for (let i = 0; i < list.length; i++) {
+    const {p, sl} = list[i], cfg = labCfg(p, sl), tr = E.run(d, cfg, a, sp - 1);
+    if (tr.trades >= 3) res.push({cfg, tr, sc: score === 'ret' ? tr.rendement : tr.rendement / Math.max(tr.maxdd, 1)});
+    if (i % 15 === 0) { $('prog').firstElementChild.style.width = (i / list.length * 100) + '%'; await new Promise(r => setTimeout(r)); }
+  }
+  res.sort((x, y) => y.sc - x.sc);
+  optRows = res.slice(0, 15).map(r => ({...r, te: E.run(d, r.cfg, sp, b)}));
+  $('prog').hidden = true; $('bOpt').disabled = $('bRun').disabled = false;
+  $('optInfo').textContent = `${list.length} combinaties getest`;
+  $('optCard').hidden = false;
+  $('optBody').innerHTML = optRows.length ? optRows.map((r, i) => `<tr class="pick" data-i="${i}" tabindex="0"><td>${esc(Object.entries(r.cfg.params).map(([k, v]) => `${k} ${v}`).join(', '))}</td><td class="${cls(r.te.rendement)}"><b>${pct(r.te.rendement)}</b></td><td class="${cls(r.te.vasthouden)}">${pct(r.te.vasthouden)}</td>
+    <td class="${cls(r.tr.rendement)}">${pct(r.tr.rendement)}</td><td>${r.cfg.stop_loss_procent || '—'}%</td><td>${r.tr.trades}/${r.te.trades}</td><td class="neg">${pct(-r.te.maxdd)}</td></tr>`).join('')
+    : `<tr><td colspan="7" class="empty">Geen combinatie met minstens 3 trades in de training.</td></tr>`;
+  if (optRows.length) pick(0);
+  $('labOut').scrollIntoView({behavior: 'auto'});
+};
+function pick(i) {
+  const r = optRows[i]; if (!r) return;
+  document.querySelectorAll('#optBody tr').forEach(tr => tr.classList.toggle('sel', +tr.dataset.i === i));
+  renderParams(r.cfg.params); $('fSl').value = r.cfg.stop_loss_procent; saveForm();
+  showResult(r.cfg);
+}
+$('optBody').addEventListener('click', e => { const tr = e.target.closest('tr.pick'); if (tr) pick(+tr.dataset.i); });
+$('optBody').addEventListener('keydown', e => { const tr = e.target.closest('tr.pick'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+tr.dataset.i); } });
+$('bCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('cfgOut').textContent); $('copyMsg').textContent = 'Gekopieerd'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('cfgOut')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copyMsg').textContent = 'Geselecteerd — kopieer handmatig'; }
+};
+(() => {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/), repo = location.pathname.split('/').filter(Boolean)[0];
+  if (m && repo) $('editLink').href = `https://github.com/${m[1]}/${repo}/edit/main/config.json`; else $('editLink').hidden = true;
+})();
+
+const ro = new ResizeObserver(() => { drawDemo(); drawLab(); });
+ro.observe($('cPrice')); ro.observe($('cLab'));
+setInterval(() => { if (tab === 'demo') loadDemo(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tab === 'demo') loadDemo(); });
+loadDemo().then(() => { if (location.hash === '#lab') show('lab'); });
 }
 </script>
 </body>
