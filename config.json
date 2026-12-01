@@ -1,0 +1,15 @@
+{
+  "bron": "kraken",
+  "markt": "BTC-USD",
+  "valuta_symbool": "$",
+  "interval": "1h",
+  "start_kapitaal": 1000,
+  "fee_procent": 0.25,
+  "inzet_procent": 100,
+  "ma_snel": 20,
+  "ma_traag": 50,
+  "rsi_periode": 14,
+  "rsi_max_bij_kopen": 70,
+  "stop_loss_procent": 5,
+  "take_profit_procent": 0
+}
