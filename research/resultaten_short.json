@@ -1,0 +1,1732 @@
+{
+ "gemaakt": "2026-12-01T00:46:22.547Z",
+ "fee_procent": 0.25,
+ "richting": "short",
+ "setups": [
+  {
+   "tf": "1h",
+   "naam": "1 uur",
+   "candles": 26281,
+   "van": "2023-12-01",
+   "tot": "2026-11-30",
+   "folds": [
+    {
+     "test_van": "2024-12-01",
+     "test_tot": "2025-03-02",
+     "vasthouden": -11.114174092263285
+    },
+    {
+     "test_van": "2025-03-02",
+     "test_tot": "2025-06-01",
+     "vasthouden": 24.06472345378883
+    },
+    {
+     "test_van": "2025-06-01",
+     "test_tot": "2025-09-01",
+     "vasthouden": 1.745813555255138
+    },
+    {
+     "test_van": "2025-09-01",
+     "test_tot": "2025-12-01",
+     "vasthouden": -20.814231570936727
+    },
+    {
+     "test_van": "2025-12-01",
+     "test_tot": "2026-03-02",
+     "vasthouden": -19.591010870007743
+    },
+    {
+     "test_van": "2026-03-02",
+     "test_tot": "2026-06-02",
+     "vasthouden": 2.037053361542074
+    },
+    {
+     "test_van": "2026-06-02",
+     "test_tot": "2026-09-01",
+     "vasthouden": 10.411367339549194
+    },
+    {
+     "test_van": "2026-09-01",
+     "test_tot": "2026-11-30",
+     "vasthouden": -24.013973249361477
+    }
+   ],
+   "strategieen": [
+    {
+     "strategie": "ma_cross",
+     "naam": "MA-kruising",
+     "combinaties": 304,
+     "walk_forward": {
+      "totaal": -9.293731946607364,
+      "vasthouden": -38.84182130649179,
+      "folds_beter": 4,
+      "folds": 8,
+      "max_daling": 31.32834975503084,
+      "trades": 55,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "MA-kruising (snel 40, traag 200, rsi_max 70, SL 3%)",
+        "test": 1.3126091341493007,
+        "vasthouden": -11.114174092263285
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "MA-kruising (snel 40, traag 200, rsi_max 70, SL 3%)",
+        "test": -12.2748424720867,
+        "vasthouden": 24.06472345378883
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "MA-kruising (snel 40, traag 200, rsi_max 70, SL 3%)",
+        "test": -4.621262980775809,
+        "vasthouden": 1.745813555255138
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "MA-kruising (snel 40, traag 200, rsi_max 70, SL 0%)",
+        "test": 19.461083227139685,
+        "vasthouden": -20.814231570936727
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "MA-kruising (snel 40, traag 200, rsi_max 70, SL 0%)",
+        "test": -8.86646989552451,
+        "vasthouden": -19.591010870007743
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "MA-kruising (snel 50, traag 200, rsi_max 70, SL 5%)",
+        "test": -6.773665285766439,
+        "vasthouden": 2.037053361542074
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "MA-kruising (snel 40, traag 200, rsi_max 0, SL 5%)",
+        "test": -6.704988690523805,
+        "vasthouden": 10.411367339549194
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "MA-kruising (snel 40, traag 200, rsi_max 0, SL 5%)",
+        "test": 13.00467270216994,
+        "vasthouden": -24.013973249361477
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "rsi",
+     "naam": "RSI terugkeer",
+     "combinaties": 360,
+     "walk_forward": {
+      "totaal": -16.521136196182397,
+      "vasthouden": -38.84182130649179,
+      "folds_beter": 4,
+      "folds": 8,
+      "max_daling": 38.525080685935556,
+      "trades": 19,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 80, SL 0%)",
+        "test": 0,
+        "vasthouden": -11.114174092263285
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 80, SL 0%)",
+        "test": 8.647890396169778,
+        "vasthouden": 24.06472345378883
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 35, hoog 80, SL 5%)",
+        "test": -5.674936250747131,
+        "vasthouden": 1.745813555255138
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 25, hoog 80, SL 3%)",
+        "test": -4.022340579911344,
+        "vasthouden": -20.814231570936727
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "RSI terugkeer (periode 14, laag 20, hoog 80, SL 5%)",
+        "test": -4.599119704169652,
+        "vasthouden": -19.591010870007743
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "RSI terugkeer (periode 21, laag 30, hoog 70, SL 0%)",
+        "test": -7.172061738253632,
+        "vasthouden": 2.037053361542074
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "RSI terugkeer (periode 14, laag 25, hoog 75, SL 10%)",
+        "test": -17.750925487007784,
+        "vasthouden": 10.411367339549194
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 35, hoog 70, SL 0%)",
+        "test": 16.518762239277084,
+        "vasthouden": -24.013973249361477
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "bollinger",
+     "naam": "Bollinger terugkeer",
+     "combinaties": 100,
+     "walk_forward": {
+      "totaal": -26.98486506108264,
+      "vasthouden": -38.84182130649179,
+      "folds_beter": 4,
+      "folds": 8,
+      "max_daling": 42.38848585853263,
+      "trades": 73,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "Bollinger terugkeer (periode 100, k 2, SL 10%)",
+        "test": -2.86610244607427,
+        "vasthouden": -11.114174092263285
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "Bollinger terugkeer (periode 100, k 3, SL 10%)",
+        "test": 1.1702885462653523,
+        "vasthouden": 24.06472345378883
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "Bollinger terugkeer (periode 30, k 3, SL 5%)",
+        "test": -7.98955878938642,
+        "vasthouden": 1.745813555255138
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "Bollinger terugkeer (periode 100, k 3, SL 0%)",
+        "test": -7.567372060347277,
+        "vasthouden": -20.814231570936727
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "Bollinger terugkeer (periode 100, k 3, SL 5%)",
+        "test": -2.744398597521691,
+        "vasthouden": -19.591010870007743
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "Bollinger terugkeer (periode 100, k 1.5, SL 0%)",
+        "test": -5.978876926769983,
+        "vasthouden": 2.037053361542074
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "Bollinger terugkeer (periode 50, k 3, SL 5%)",
+        "test": -10.558482648719602,
+        "vasthouden": 10.411367339549194
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "Bollinger terugkeer (periode 50, k 3, SL 5%)",
+        "test": 6.8187416946903445,
+        "vasthouden": -24.013973249361477
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "breakout",
+     "naam": "Breakout (Donchian)",
+     "combinaties": 140,
+     "walk_forward": {
+      "totaal": -48.42604264016131,
+      "vasthouden": -38.84182130649179,
+      "folds_beter": 4,
+      "folds": 8,
+      "max_daling": 52.957789687076605,
+      "trades": 98,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "Breakout (Donchian) (in 75, uit 50, SL 0%)",
+        "test": -7.2467079636533205,
+        "vasthouden": -11.114174092263285
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "Breakout (Donchian) (in 75, uit 50, SL 0%)",
+        "test": -24.064576818949522,
+        "vasthouden": 24.06472345378883
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "Breakout (Donchian) (in 100, uit 10, SL 3%)",
+        "test": -15.163534686934167,
+        "vasthouden": 1.745813555255138
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "Breakout (Donchian) (in 20, uit 50, SL 5%)",
+        "test": 14.264309167727829,
+        "vasthouden": -20.814231570936727
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "Breakout (Donchian) (in 100, uit 10, SL 0%)",
+        "test": -7.745633839407384,
+        "vasthouden": -19.591010870007743
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "Breakout (Donchian) (in 150, uit 10, SL 0%)",
+        "test": -10.186465177451465,
+        "vasthouden": 2.037053361542074
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "Breakout (Donchian) (in 50, uit 30, SL 3%)",
+        "test": -3.609737174253913,
+        "vasthouden": 10.411367339549194
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "Breakout (Donchian) (in 50, uit 30, SL 3%)",
+        "test": -5.419488230470481,
+        "vasthouden": -24.013973249361477
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "tf": "4h",
+   "naam": "4 uur",
+   "candles": 6570,
+   "van": "2023-12-01",
+   "tot": "2026-11-30",
+   "folds": [
+    {
+     "test_van": "2024-12-01",
+     "test_tot": "2025-03-02",
+     "vasthouden": -10.838557015360506
+    },
+    {
+     "test_van": "2025-03-02",
+     "test_tot": "2025-06-01",
+     "vasthouden": 20.322610979032476
+    },
+    {
+     "test_van": "2025-06-01",
+     "test_tot": "2025-09-01",
+     "vasthouden": 1.8436972376188132
+    },
+    {
+     "test_van": "2025-09-01",
+     "test_tot": "2025-12-01",
+     "vasthouden": -21.30388850443452
+    },
+    {
+     "test_van": "2025-12-01",
+     "test_tot": "2026-03-02",
+     "vasthouden": -18.53434678134196
+    },
+    {
+     "test_van": "2026-03-02",
+     "test_tot": "2026-06-02",
+     "vasthouden": 2.9165209616862864
+    },
+    {
+     "test_van": "2026-06-02",
+     "test_tot": "2026-09-01",
+     "vasthouden": 11.50200866314095
+    },
+    {
+     "test_van": "2026-09-01",
+     "test_tot": "2026-11-30",
+     "vasthouden": -24.4834359102035
+    }
+   ],
+   "strategieen": [
+    {
+     "strategie": "ma_cross",
+     "naam": "MA-kruising",
+     "combinaties": 304,
+     "walk_forward": {
+      "totaal": 1.890131759924163,
+      "vasthouden": -39.29893363489189,
+      "folds_beter": 3,
+      "folds": 8,
+      "max_daling": 32.877642683102884,
+      "trades": 41,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "MA-kruising (snel 10, traag 30, rsi_max 0, SL 0%)",
+        "test": -12.760469165360977,
+        "vasthouden": -10.838557015360506
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "MA-kruising (snel 10, traag 30, rsi_max 70, SL 0%)",
+        "test": -15.939722892495933,
+        "vasthouden": 20.322610979032476
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "MA-kruising (snel 30, traag 100, rsi_max 0, SL 3%)",
+        "test": 0.06046619030890543,
+        "vasthouden": 1.8436972376188132
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "MA-kruising (snel 30, traag 100, rsi_max 0, SL 3%)",
+        "test": 10.224973389133996,
+        "vasthouden": -21.30388850443452
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "MA-kruising (snel 30, traag 200, rsi_max 70, SL 3%)",
+        "test": 22.945110321116235,
+        "vasthouden": -18.53434678134196
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "MA-kruising (snel 15, traag 200, rsi_max 70, SL 0%)",
+        "test": 2.1220858711354484,
+        "vasthouden": 2.9165209616862864
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "MA-kruising (snel 30, traag 75, rsi_max 70, SL 0%)",
+        "test": -10.305159653525154,
+        "vasthouden": 11.50200866314095
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "MA-kruising (snel 30, traag 50, rsi_max 0, SL 0%)",
+        "test": 11.863154369599194,
+        "vasthouden": -24.4834359102035
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "rsi",
+     "naam": "RSI terugkeer",
+     "combinaties": 360,
+     "walk_forward": {
+      "totaal": 20.205059056875264,
+      "vasthouden": -39.29893363489189,
+      "folds_beter": 6,
+      "folds": 8,
+      "max_daling": 23.376386638420023,
+      "trades": 17,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "RSI terugkeer (periode 14, laag 35, hoog 80, SL 0%)",
+        "test": 3.815253797831608,
+        "vasthouden": -10.838557015360506
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "RSI terugkeer (periode 14, laag 20, hoog 80, SL 3%)",
+        "test": -7.402957674749933,
+        "vasthouden": 20.322610979032476
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 30, hoog 60, SL 5%)",
+        "test": 4.499459572421594,
+        "vasthouden": 1.8436972376188132
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "RSI terugkeer (periode 14, laag 30, hoog 75, SL 5%)",
+        "test": 4.48578603013241,
+        "vasthouden": -21.30388850443452
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "RSI terugkeer (periode 14, laag 30, hoog 75, SL 5%)",
+        "test": 1.410762853558567,
+        "vasthouden": -18.53434678134196
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "RSI terugkeer (periode 7, laag 20, hoog 80, SL 3%)",
+        "test": 6.118157386657841,
+        "vasthouden": 2.9165209616862864
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "RSI terugkeer (periode 14, laag 30, hoog 75, SL 0%)",
+        "test": -14.149694940665169,
+        "vasthouden": 11.50200866314095
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 20, hoog 75, SL 3%)",
+        "test": 23.95887033536237,
+        "vasthouden": -24.4834359102035
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "bollinger",
+     "naam": "Bollinger terugkeer",
+     "combinaties": 100,
+     "walk_forward": {
+      "totaal": -0.8071794576563596,
+      "vasthouden": -39.29893363489189,
+      "folds_beter": 5,
+      "folds": 8,
+      "max_daling": 23.777650515563156,
+      "trades": 27,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "Bollinger terugkeer (periode 100, k 3, SL 3%)",
+        "test": 18.35650020971076,
+        "vasthouden": -10.838557015360506
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "Bollinger terugkeer (periode 100, k 3, SL 3%)",
+        "test": -4.4930827070788215,
+        "vasthouden": 20.322610979032476
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "Bollinger terugkeer (periode 100, k 3, SL 3%)",
+        "test": -8.315235192761028,
+        "vasthouden": 1.8436972376188132
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "Bollinger terugkeer (periode 20, k 3, SL 3%)",
+        "test": -5.87259518468165,
+        "vasthouden": -21.30388850443452
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "Bollinger terugkeer (periode 20, k 3, SL 3%)",
+        "test": 0.5588815863343921,
+        "vasthouden": -18.53434678134196
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "Bollinger terugkeer (periode 30, k 2.5, SL 0%)",
+        "test": 6.923418790685143,
+        "vasthouden": 2.9165209616862864
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "Bollinger terugkeer (periode 100, k 2.5, SL 3%)",
+        "test": -11.792106150720173,
+        "vasthouden": 11.50200866314095
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "Bollinger terugkeer (periode 30, k 2.5, SL 5%)",
+        "test": 7.210991839398484,
+        "vasthouden": -24.4834359102035
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "breakout",
+     "naam": "Breakout (Donchian)",
+     "combinaties": 140,
+     "walk_forward": {
+      "totaal": -5.451966237639628,
+      "vasthouden": -39.29893363489189,
+      "folds_beter": 4,
+      "folds": 8,
+      "max_daling": 38.0722898539885,
+      "trades": 30,
+      "picks": [
+       {
+        "test_van": "2024-12-01",
+        "gekozen": "Breakout (Donchian) (in 20, uit 10, SL 3%)",
+        "test": -10.115920178905412,
+        "vasthouden": -10.838557015360506
+       },
+       {
+        "test_van": "2025-03-02",
+        "gekozen": "Breakout (Donchian) (in 20, uit 10, SL 3%)",
+        "test": -17.38480400910982,
+        "vasthouden": 20.322610979032476
+       },
+       {
+        "test_van": "2025-06-01",
+        "gekozen": "Breakout (Donchian) (in 50, uit 50, SL 10%)",
+        "test": -9.822243255702357,
+        "vasthouden": 1.8436972376188132
+       },
+       {
+        "test_van": "2025-09-01",
+        "gekozen": "Breakout (Donchian) (in 50, uit 50, SL 10%)",
+        "test": 15.266121345577277,
+        "vasthouden": -21.30388850443452
+       },
+       {
+        "test_van": "2025-12-01",
+        "gekozen": "Breakout (Donchian) (in 30, uit 50, SL 0%)",
+        "test": 15.424766337347595,
+        "vasthouden": -18.53434678134196
+       },
+       {
+        "test_van": "2026-03-02",
+        "gekozen": "Breakout (Donchian) (in 30, uit 50, SL 5%)",
+        "test": -1.4595774135224837,
+        "vasthouden": 2.9165209616862864
+       },
+       {
+        "test_van": "2026-06-02",
+        "gekozen": "Breakout (Donchian) (in 50, uit 50, SL 0%)",
+        "test": -6.2655913961349174,
+        "vasthouden": 11.50200866314095
+       },
+       {
+        "test_van": "2026-09-01",
+        "gekozen": "Breakout (Donchian) (in 150, uit 10, SL 0%)",
+        "test": 14.893699082182899,
+        "vasthouden": -24.4834359102035
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "tf": "1d",
+   "naam": "1 dag",
+   "candles": 3987,
+   "van": "2016-01-01",
+   "tot": "2026-11-30",
+   "folds": [
+    {
+     "test_van": "2018-01-01",
+     "test_tot": "2018-07-02",
+     "vasthouden": -50.951149146031796
+    },
+    {
+     "test_van": "2018-07-03",
+     "test_tot": "2018-12-31",
+     "vasthouden": -43.225038522933836
+    },
+    {
+     "test_van": "2019-01-01",
+     "test_tot": "2019-07-02",
+     "vasthouden": 183.03442147356316
+    },
+    {
+     "test_van": "2019-07-03",
+     "test_tot": "2020-01-01",
+     "vasthouden": -40.09620571088857
+    },
+    {
+     "test_van": "2020-01-02",
+     "test_tot": "2020-07-01",
+     "vasthouden": 33.04454126841965
+    },
+    {
+     "test_van": "2020-07-02",
+     "test_tot": "2020-12-31",
+     "vasthouden": 218.8691012403853
+    },
+    {
+     "test_van": "2021-01-01",
+     "test_tot": "2021-07-02",
+     "vasthouden": 14.932866054417037
+    },
+    {
+     "test_van": "2021-07-03",
+     "test_tot": "2021-12-31",
+     "vasthouden": 33.24210487466755
+    },
+    {
+     "test_van": "2022-01-01",
+     "test_tot": "2022-07-02",
+     "vasthouden": -59.72627569399476
+    },
+    {
+     "test_van": "2022-07-03",
+     "test_tot": "2022-12-31",
+     "vasthouden": -14.312025142900996
+    },
+    {
+     "test_van": "2023-01-01",
+     "test_tot": "2023-07-02",
+     "vasthouden": 84.29017588934944
+    },
+    {
+     "test_van": "2023-07-03",
+     "test_tot": "2024-01-01",
+     "vasthouden": 41.90701435732211
+    },
+    {
+     "test_van": "2024-01-02",
+     "test_tot": "2024-07-01",
+     "vasthouden": 39.70695620463924
+    },
+    {
+     "test_van": "2024-07-02",
+     "test_tot": "2024-12-31",
+     "vasthouden": 50.47370882953026
+    },
+    {
+     "test_van": "2025-01-01",
+     "test_tot": "2025-07-02",
+     "vasthouden": 15.367851551313105
+    },
+    {
+     "test_van": "2025-07-03",
+     "test_tot": "2025-12-31",
+     "vasthouden": -20.18710771609986
+    },
+    {
+     "test_van": "2026-01-01",
+     "test_tot": "2026-07-02",
+     "vasthouden": -30.71312805716222
+    },
+    {
+     "test_van": "2026-07-03",
+     "test_tot": "2026-11-29",
+     "vasthouden": -4.128936206558453
+    }
+   ],
+   "strategieen": [
+    {
+     "strategie": "ma_cross",
+     "naam": "MA-kruising",
+     "combinaties": 304,
+     "walk_forward": {
+      "totaal": -38.89941410805554,
+      "vasthouden": 255.9567416653629,
+      "folds_beter": 8,
+      "folds": 18,
+      "max_daling": 68.89386029907811,
+      "trades": 24,
+      "picks": [
+       {
+        "test_van": "2018-01-01",
+        "gekozen": "MA-kruising (snel 20, traag 50, rsi_max 0, SL 3%)",
+        "test": -0.009707064644637331,
+        "vasthouden": -50.951149146031796
+       },
+       {
+        "test_van": "2018-07-03",
+        "gekozen": "MA-kruising (snel 10, traag 100, rsi_max 0, SL 3%)",
+        "test": -10.015072747294163,
+        "vasthouden": -43.225038522933836
+       },
+       {
+        "test_van": "2019-01-01",
+        "gekozen": "MA-kruising (snel 5, traag 100, rsi_max 0, SL 0%)",
+        "test": 0,
+        "vasthouden": 183.03442147356316
+       },
+       {
+        "test_van": "2019-07-03",
+        "gekozen": "MA-kruising (snel 50, traag 75, rsi_max 70, SL 3%)",
+        "test": -10.834935341485785,
+        "vasthouden": -40.09620571088857
+       },
+       {
+        "test_van": "2020-01-02",
+        "gekozen": "MA-kruising (snel 5, traag 100, rsi_max 0, SL 0%)",
+        "test": -9.740983779583212,
+        "vasthouden": 33.04454126841965
+       },
+       {
+        "test_van": "2020-07-02",
+        "gekozen": "MA-kruising (snel 40, traag 50, rsi_max 70, SL 3%)",
+        "test": -8.82367987651711,
+        "vasthouden": 218.8691012403853
+       },
+       {
+        "test_van": "2021-01-01",
+        "gekozen": "MA-kruising (snel 15, traag 30, rsi_max 70, SL 10%)",
+        "test": -10.798848545915119,
+        "vasthouden": 14.932866054417037
+       },
+       {
+        "test_van": "2021-07-03",
+        "gekozen": "MA-kruising (snel 10, traag 100, rsi_max 70, SL 0%)",
+        "test": 8.274760951807236,
+        "vasthouden": 33.24210487466755
+       },
+       {
+        "test_van": "2022-01-01",
+        "gekozen": "MA-kruising (snel 20, traag 75, rsi_max 70, SL 3%)",
+        "test": 50.91125756254711,
+        "vasthouden": -59.72627569399476
+       },
+       {
+        "test_van": "2022-07-03",
+        "gekozen": "MA-kruising (snel 20, traag 75, rsi_max 0, SL 3%)",
+        "test": -10.381943535865013,
+        "vasthouden": -14.312025142900996
+       },
+       {
+        "test_van": "2023-01-01",
+        "gekozen": "MA-kruising (snel 5, traag 100, rsi_max 0, SL 0%)",
+        "test": -20.748589620895075,
+        "vasthouden": 84.29017588934944
+       },
+       {
+        "test_van": "2023-07-03",
+        "gekozen": "MA-kruising (snel 5, traag 150, rsi_max 0, SL 3%)",
+        "test": -6.906863258376839,
+        "vasthouden": 41.90701435732211
+       },
+       {
+        "test_van": "2024-01-02",
+        "gekozen": "MA-kruising (snel 5, traag 150, rsi_max 0, SL 3%)",
+        "test": -3.543882571976975,
+        "vasthouden": 39.70695620463924
+       },
+       {
+        "test_van": "2024-07-02",
+        "gekozen": "MA-kruising (snel 5, traag 50, rsi_max 70, SL 5%)",
+        "test": -9.142026649544954,
+        "vasthouden": 50.47370882953026
+       },
+       {
+        "test_van": "2025-01-01",
+        "gekozen": "MA-kruising (snel 30, traag 100, rsi_max 70, SL 10%)",
+        "test": 0,
+        "vasthouden": 15.367851551313105
+       },
+       {
+        "test_van": "2025-07-03",
+        "gekozen": "MA-kruising (snel 15, traag 75, rsi_max 70, SL 3%)",
+        "test": -9.12144022140704,
+        "vasthouden": -20.18710771609986
+       },
+       {
+        "test_van": "2026-01-01",
+        "gekozen": "MA-kruising (snel 30, traag 100, rsi_max 70, SL 0%)",
+        "test": 0,
+        "vasthouden": -30.71312805716222
+       },
+       {
+        "test_van": "2026-07-03",
+        "gekozen": "MA-kruising (snel 5, traag 100, rsi_max 0, SL 3%)",
+        "test": 20.574815098775055,
+        "vasthouden": -4.128936206558453
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "rsi",
+     "naam": "RSI terugkeer",
+     "combinaties": 360,
+     "walk_forward": {
+      "totaal": -100,
+      "vasthouden": 255.9567416653629,
+      "folds_beter": 7,
+      "folds": 18,
+      "max_daling": 100,
+      "trades": 52,
+      "picks": [
+       {
+        "test_van": "2018-01-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 80, SL 0%)",
+        "test": 0,
+        "vasthouden": -50.951149146031796
+       },
+       {
+        "test_van": "2018-07-03",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 80, SL 0%)",
+        "test": 0,
+        "vasthouden": -43.225038522933836
+       },
+       {
+        "test_van": "2019-01-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 80, SL 0%)",
+        "test": -100,
+        "vasthouden": 183.03442147356316
+       },
+       {
+        "test_van": "2019-07-03",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 75, SL 3%)",
+        "test": 0,
+        "vasthouden": -40.09620571088857
+       },
+       {
+        "test_van": "2020-01-02",
+        "gekozen": "RSI terugkeer (periode 14, laag 30, hoog 60, SL 3%)",
+        "test": -28.94754294403684,
+        "vasthouden": 33.04454126841965
+       },
+       {
+        "test_van": "2020-07-02",
+        "gekozen": "RSI terugkeer (periode 21, laag 25, hoog 80, SL 3%)",
+        "test": -10.758907849134037,
+        "vasthouden": 218.8691012403853
+       },
+       {
+        "test_van": "2021-01-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 25, hoog 80, SL 3%)",
+        "test": -26.070938626569106,
+        "vasthouden": 14.932866054417037
+       },
+       {
+        "test_van": "2021-07-03",
+        "gekozen": "RSI terugkeer (periode 7, laag 35, hoog 80, SL 3%)",
+        "test": -12.094033995140085,
+        "vasthouden": 33.24210487466755
+       },
+       {
+        "test_van": "2022-01-01",
+        "gekozen": "RSI terugkeer (periode 7, laag 35, hoog 80, SL 3%)",
+        "test": 7.362495209446074,
+        "vasthouden": -59.72627569399476
+       },
+       {
+        "test_van": "2022-07-03",
+        "gekozen": "RSI terugkeer (periode 7, laag 35, hoog 80, SL 3%)",
+        "test": 0,
+        "vasthouden": -14.312025142900996
+       },
+       {
+        "test_van": "2023-01-01",
+        "gekozen": "RSI terugkeer (periode 7, laag 30, hoog 75, SL 3%)",
+        "test": -19.327043305034188,
+        "vasthouden": 84.29017588934944
+       },
+       {
+        "test_van": "2023-07-03",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 70, SL 10%)",
+        "test": -23.372422382221192,
+        "vasthouden": 41.90701435732211
+       },
+       {
+        "test_van": "2024-01-02",
+        "gekozen": "RSI terugkeer (periode 14, laag 20, hoog 70, SL 5%)",
+        "test": -33.46790502871186,
+        "vasthouden": 39.70695620463924
+       },
+       {
+        "test_van": "2024-07-02",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 55, SL 10%)",
+        "test": -6.846687088412507,
+        "vasthouden": 50.47370882953026
+       },
+       {
+        "test_van": "2025-01-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 40, hoog 80, SL 10%)",
+        "test": 0,
+        "vasthouden": 15.367851551313105
+       },
+       {
+        "test_van": "2025-07-03",
+        "gekozen": "RSI terugkeer (periode 7, laag 35, hoog 60, SL 10%)",
+        "test": 16.159865537764073,
+        "vasthouden": -20.18710771609986
+       },
+       {
+        "test_van": "2026-01-01",
+        "gekozen": "RSI terugkeer (periode 21, laag 35, hoog 75, SL 10%)",
+        "test": 0,
+        "vasthouden": -30.71312805716222
+       },
+       {
+        "test_van": "2026-07-03",
+        "gekozen": "RSI terugkeer (periode 21, laag 35, hoog 60, SL 10%)",
+        "test": -12.078409554680192,
+        "vasthouden": -4.128936206558453
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "bollinger",
+     "naam": "Bollinger terugkeer",
+     "combinaties": 100,
+     "walk_forward": {
+      "totaal": -49.34011770128698,
+      "vasthouden": 255.9567416653629,
+      "folds_beter": 8,
+      "folds": 18,
+      "max_daling": 60.96184919871216,
+      "trades": 82,
+      "picks": [
+       {
+        "test_van": "2018-01-01",
+        "gekozen": "Bollinger terugkeer (periode 30, k 3, SL 0%)",
+        "test": 0,
+        "vasthouden": -50.951149146031796
+       },
+       {
+        "test_van": "2018-07-03",
+        "gekozen": "Bollinger terugkeer (periode 30, k 3, SL 0%)",
+        "test": 0,
+        "vasthouden": -43.225038522933836
+       },
+       {
+        "test_van": "2019-01-01",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2, SL 3%)",
+        "test": -3.823229757509705,
+        "vasthouden": 183.03442147356316
+       },
+       {
+        "test_van": "2019-07-03",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2, SL 3%)",
+        "test": -4.209655335908824,
+        "vasthouden": -40.09620571088857
+       },
+       {
+        "test_van": "2020-01-02",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2, SL 3%)",
+        "test": 8.680875454888625,
+        "vasthouden": 33.04454126841965
+       },
+       {
+        "test_van": "2020-07-02",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2, SL 3%)",
+        "test": -42.59850541148234,
+        "vasthouden": 218.8691012403853
+       },
+       {
+        "test_van": "2021-01-01",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2, SL 3%)",
+        "test": -13.82093342697811,
+        "vasthouden": 14.932866054417037
+       },
+       {
+        "test_van": "2021-07-03",
+        "gekozen": "Bollinger terugkeer (periode 20, k 2, SL 3%)",
+        "test": -1.1210557957139766,
+        "vasthouden": 33.24210487466755
+       },
+       {
+        "test_van": "2022-01-01",
+        "gekozen": "Bollinger terugkeer (periode 20, k 2, SL 3%)",
+        "test": 13.55070303021444,
+        "vasthouden": -59.72627569399476
+       },
+       {
+        "test_van": "2022-07-03",
+        "gekozen": "Bollinger terugkeer (periode 20, k 2, SL 3%)",
+        "test": 11.248661797455185,
+        "vasthouden": -14.312025142900996
+       },
+       {
+        "test_van": "2023-01-01",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2.5, SL 0%)",
+        "test": 7.612374909103958,
+        "vasthouden": 84.29017588934944
+       },
+       {
+        "test_van": "2023-07-03",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2.5, SL 0%)",
+        "test": 1.0995283164389802,
+        "vasthouden": 41.90701435732211
+       },
+       {
+        "test_van": "2024-01-02",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2.5, SL 3%)",
+        "test": -20.35608450265046,
+        "vasthouden": 39.70695620463924
+       },
+       {
+        "test_van": "2024-07-02",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2.5, SL 3%)",
+        "test": 3.0034390276582057,
+        "vasthouden": 50.47370882953026
+       },
+       {
+        "test_van": "2025-01-01",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2.5, SL 3%)",
+        "test": -6.003994442868943,
+        "vasthouden": 15.367851551313105
+       },
+       {
+        "test_van": "2025-07-03",
+        "gekozen": "Bollinger terugkeer (periode 10, k 2, SL 5%)",
+        "test": -2.3032481165185303,
+        "vasthouden": -20.18710771609986
+       },
+       {
+        "test_van": "2026-01-01",
+        "gekozen": "Bollinger terugkeer (periode 30, k 3, SL 5%)",
+        "test": 0,
+        "vasthouden": -30.71312805716222
+       },
+       {
+        "test_van": "2026-07-03",
+        "gekozen": "Bollinger terugkeer (periode 20, k 2, SL 5%)",
+        "test": -0.09194658761935148,
+        "vasthouden": -4.128936206558453
+       }
+      ]
+     }
+    },
+    {
+     "strategie": "breakout",
+     "naam": "Breakout (Donchian)",
+     "combinaties": 140,
+     "walk_forward": {
+      "totaal": -76.03462760945293,
+      "vasthouden": 255.9567416653629,
+      "folds_beter": 9,
+      "folds": 18,
+      "max_daling": 82.14931470168513,
+      "trades": 40,
+      "picks": [
+       {
+        "test_van": "2018-01-01",
+        "gekozen": "Breakout (Donchian) (in 20, uit 5, SL 3%)",
+        "test": -28.31877202831753,
+        "vasthouden": -50.951149146031796
+       },
+       {
+        "test_van": "2018-07-03",
+        "gekozen": "Breakout (Donchian) (in 20, uit 10, SL 0%)",
+        "test": 9.907206428593728,
+        "vasthouden": -43.225038522933836
+       },
+       {
+        "test_van": "2019-01-01",
+        "gekozen": "Breakout (Donchian) (in 100, uit 5, SL 3%)",
+        "test": 0,
+        "vasthouden": 183.03442147356316
+       },
+       {
+        "test_van": "2019-07-03",
+        "gekozen": "Breakout (Donchian) (in 100, uit 5, SL 3%)",
+        "test": -20.60586652254842,
+        "vasthouden": -40.09620571088857
+       },
+       {
+        "test_van": "2020-01-02",
+        "gekozen": "Breakout (Donchian) (in 20, uit 30, SL 0%)",
+        "test": 14.189823829072811,
+        "vasthouden": 33.04454126841965
+       },
+       {
+        "test_van": "2020-07-02",
+        "gekozen": "Breakout (Donchian) (in 20, uit 30, SL 0%)",
+        "test": -11.577976530151822,
+        "vasthouden": 218.8691012403853
+       },
+       {
+        "test_van": "2021-01-01",
+        "gekozen": "Breakout (Donchian) (in 20, uit 30, SL 0%)",
+        "test": 22.124780693199963,
+        "vasthouden": 14.932866054417037
+       },
+       {
+        "test_van": "2021-07-03",
+        "gekozen": "Breakout (Donchian) (in 20, uit 30, SL 0%)",
+        "test": -40.71013781382714,
+        "vasthouden": 33.24210487466755
+       },
+       {
+        "test_van": "2022-01-01",
+        "gekozen": "Breakout (Donchian) (in 50, uit 5, SL 0%)",
+        "test": 3.0199329406550124,
+        "vasthouden": -59.72627569399476
+       },
+       {
+        "test_van": "2022-07-03",
+        "gekozen": "Breakout (Donchian) (in 10, uit 20, SL 3%)",
+        "test": -5.927442676164707,
+        "vasthouden": -14.312025142900996
+       },
+       {
+        "test_van": "2023-01-01",
+        "gekozen": "Breakout (Donchian) (in 10, uit 20, SL 3%)",
+        "test": -36.86380423451004,
+        "vasthouden": 84.29017588934944
+       },
+       {
+        "test_van": "2023-07-03",
+        "gekozen": "Breakout (Donchian) (in 100, uit 50, SL 3%)",
+        "test": 0,
+        "vasthouden": 41.90701435732211
+       },
+       {
+        "test_van": "2024-01-02",
+        "gekozen": "Breakout (Donchian) (in 100, uit 50, SL 3%)",
+        "test": 0,
+        "vasthouden": 39.70695620463924
+       },
+       {
+        "test_van": "2024-07-02",
+        "gekozen": "Breakout (Donchian) (in 20, uit 10, SL 5%)",
+        "test": -18.700751574808216,
+        "vasthouden": 50.47370882953026
+       },
+       {
+        "test_van": "2025-01-01",
+        "gekozen": "Breakout (Donchian) (in 50, uit 50, SL 0%)",
+        "test": -7.413749713053996,
+        "vasthouden": 15.367851551313105
+       },
+       {
+        "test_van": "2025-07-03",
+        "gekozen": "Breakout (Donchian) (in 30, uit 20, SL 3%)",
+        "test": -5.2410775103734935,
+        "vasthouden": -20.18710771609986
+       },
+       {
+        "test_van": "2026-01-01",
+        "gekozen": "Breakout (Donchian) (in 75, uit 10, SL 0%)",
+        "test": 3.763093632376857,
+        "vasthouden": -30.71312805716222
+       },
+       {
+        "test_van": "2026-07-03",
+        "gekozen": "Breakout (Donchian) (in 75, uit 20, SL 0%)",
+        "test": 15.726654373902726,
+        "vasthouden": -4.128936206558453
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "robuust_top": [
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 30,
+    "hoog": 75
+   },
+   "sl": 5,
+   "label": "RSI terugkeer (periode 14, laag 30, hoog 75, SL 5%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 16.614606240300198,
+   "totaal": 39.09364503982926,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 15.847096064982713,
+   "trades": 20,
+   "positief": 6
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 30,
+    "hoog": 75
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 14, laag 30, hoog 75, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 16.480898228921003,
+   "totaal": 25.344336893500753,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 23.013955338610256,
+   "trades": 13,
+   "positief": 6
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 30,
+    "hoog": 75
+   },
+   "sl": 10,
+   "label": "RSI terugkeer (periode 14, laag 30, hoog 75, SL 10%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 16.480898228921003,
+   "totaal": 18.506381972941565,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 20.84083193854338,
+   "trades": 16,
+   "positief": 6
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 7,
+    "laag": 20,
+    "hoog": 80
+   },
+   "sl": 3,
+   "label": "RSI terugkeer (periode 7, laag 20, hoog 80, SL 3%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 13.878934567850461,
+   "totaal": 41.2211137054042,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 25.302562249170535,
+   "trades": 44,
+   "positief": 6
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 40,
+    "hoog": 75
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 14, laag 40, hoog 75, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 12.482116323157456,
+   "totaal": 0.766022797033683,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 17.654399015157956,
+   "trades": 16,
+   "positief": 5
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 40,
+    "hoog": 75
+   },
+   "sl": 10,
+   "label": "RSI terugkeer (periode 14, laag 40, hoog 75, SL 10%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 12.482116323157456,
+   "totaal": -3.6333569013703215,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 16.37513566820874,
+   "trades": 17,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 20,
+    "hoog": 80
+   },
+   "sl": 10,
+   "label": "RSI terugkeer (periode 14, laag 20, hoog 80, SL 10%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 12.319567090748745,
+   "totaal": -2.3175936134420594,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 21.130242630618476,
+   "trades": 14,
+   "positief": 5
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 40,
+    "hoog": 75
+   },
+   "sl": 5,
+   "label": "RSI terugkeer (periode 14, laag 40, hoog 75, SL 5%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 12.228950952277241,
+   "totaal": 3.820507463936562,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 15.847096064982713,
+   "trades": 22,
+   "positief": 6
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 35,
+    "hoog": 75
+   },
+   "sl": 5,
+   "label": "RSI terugkeer (periode 14, laag 35, hoog 75, SL 5%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 12.0941597661052,
+   "totaal": 9.149604902228003,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 15.847096064982713,
+   "trades": 21,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 20,
+    "hoog": 80
+   },
+   "sl": 5,
+   "label": "RSI terugkeer (periode 14, laag 20, hoog 80, SL 5%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 11.875147637383595,
+   "totaal": 11.327838231771148,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 19.978414617875238,
+   "trades": 18,
+   "positief": 5
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 35,
+    "hoog": 75
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 14, laag 35, hoog 75, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 11.84883146790971,
+   "totaal": -2.2625041499453546,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 23.01395533861026,
+   "trades": 14,
+   "positief": 5
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 35,
+    "hoog": 75
+   },
+   "sl": 10,
+   "label": "RSI terugkeer (periode 14, laag 35, hoog 75, SL 10%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 11.84883146790971,
+   "totaal": -6.797493217109151,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 20.840831938543385,
+   "trades": 16,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 25,
+    "hoog": 70
+   },
+   "sl": 3,
+   "label": "RSI terugkeer (periode 14, laag 25, hoog 70, SL 3%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 11.52249018427083,
+   "totaal": -6.366819719168538,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 31.98139581063514,
+   "trades": 96,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 21,
+    "laag": 35,
+    "hoog": 70
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 21, laag 35, hoog 70, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 10.793113403481652,
+   "totaal": 39.25781750154116,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 26.004229245795162,
+   "trades": 44,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 21,
+    "laag": 35,
+    "hoog": 70
+   },
+   "sl": 10,
+   "label": "RSI terugkeer (periode 21, laag 35, hoog 70, SL 10%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 10.793113403481652,
+   "totaal": 30.771001449726242,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 24.677493433586132,
+   "trades": 48,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 21,
+    "laag": 35,
+    "hoog": 70
+   },
+   "sl": 3,
+   "label": "RSI terugkeer (periode 21, laag 35, hoog 70, SL 3%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 10.604140584522343,
+   "totaal": 23.888773592496726,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 25.49348270909231,
+   "trades": 65,
+   "positief": 5
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 40,
+    "hoog": 70
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 14, laag 40, hoog 70, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 10.388484059335006,
+   "totaal": -1.1587252428329808,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 25.407095289595716,
+   "trades": 27,
+   "positief": 5
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 7,
+    "laag": 30,
+    "hoog": 80
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 7, laag 30, hoog 80, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 10.202365033314715,
+   "totaal": 6.3492477810142,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 25.641831157257737,
+   "trades": 33,
+   "positief": 5
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 7,
+    "laag": 30,
+    "hoog": 80
+   },
+   "sl": 10,
+   "label": "RSI terugkeer (periode 7, laag 30, hoog 80, SL 10%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 10.202365033314715,
+   "totaal": 1.4040419246553304,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 22.69248962825738,
+   "trades": 35,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 25,
+    "hoog": 75
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 14, laag 25, hoog 75, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 9.449183297022286,
+   "totaal": 27.288640882095084,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 28.495678642575868,
+   "trades": 34,
+   "positief": 6
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 25,
+    "hoog": 80
+   },
+   "sl": 0,
+   "label": "RSI terugkeer (periode 14, laag 25, hoog 80, SL 0%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 9.070288624510177,
+   "totaal": -12.830069701216573,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 23.963832916625616,
+   "trades": 16,
+   "positief": 5
+  },
+  {
+   "tf": "1h",
+   "tfNaam": "1 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 25,
+    "hoog": 80
+   },
+   "sl": 10,
+   "label": "RSI terugkeer (periode 14, laag 25, hoog 80, SL 10%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 9.070288624510177,
+   "totaal": -17.68688786646959,
+   "vasthouden": -38.84182130649179,
+   "max_daling": 21.130242630618476,
+   "trades": 20,
+   "positief": 4
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "ma_cross",
+   "params": {
+    "snel": 30,
+    "traag": 75,
+    "rsi_max": 0
+   },
+   "sl": 5,
+   "label": "MA-kruising (snel 30, traag 75, rsi_max 0, SL 5%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 8.731004672994708,
+   "totaal": 25.89715678258946,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 15.479001926067722,
+   "trades": 27,
+   "positief": 6
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "bollinger",
+   "params": {
+    "periode": 20,
+    "k": 3
+   },
+   "sl": 3,
+   "label": "Bollinger terugkeer (periode 20, k 3, SL 3%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 8.457193419425897,
+   "totaal": 9.639652624764938,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 7.436990175005052,
+   "trades": 26,
+   "positief": 6
+  },
+  {
+   "tf": "4h",
+   "tfNaam": "4 uur",
+   "strategie": "rsi",
+   "params": {
+    "periode": 14,
+    "laag": 30,
+    "hoog": 75
+   },
+   "sl": 3,
+   "label": "RSI terugkeer (periode 14, laag 30, hoog 75, SL 3%)",
+   "beter": 6,
+   "folds": 8,
+   "beter_pct": 75,
+   "mediaan_extra": 8.29729628494062,
+   "totaal": 1.9842319250848561,
+   "vasthouden": -39.29893363489189,
+   "max_daling": 14.323783473337551,
+   "trades": 23,
+   "positief": 5
+  }
+ ]
+}

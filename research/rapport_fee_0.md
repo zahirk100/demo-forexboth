@@ -1,6 +1,6 @@
 # Onderzoek: welke strategie werkt op BTC/USD?
 
-Gemaakt: 2026-12-01 00:41 UTC · fee 0% per order · startkapitaal $1000 · alles nepgeld.
+Gemaakt: 2026-12-01 00:46 UTC · fee 0% per order · richting: alleen kopen · startkapitaal $1000 · alles nepgeld.
 
 **Methode (walk-forward):** optimaliseer op een trainingsvenster, test de gekozen instellingen op de periode erna die de optimalisatie niet zag, schuif op en herhaal. Uur/4-uur: 12 mnd training → 3 mnd test. Dag: 24 mnd → 6 mnd. Selectie op rendement ÷ max. daling, minimaal 3 trades.
 

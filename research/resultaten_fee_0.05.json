@@ -1,6 +1,7 @@
 {
- "gemaakt": "2026-12-01T00:41:10.265Z",
+ "gemaakt": "2026-12-01T00:46:09.383Z",
  "fee_procent": 0.05,
+ "richting": "long",
  "setups": [
   {
    "tf": "1h",
