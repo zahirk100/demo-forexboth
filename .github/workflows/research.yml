@@ -1,0 +1,47 @@
+name: Strategie-onderzoek
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["research/research.js", ".github/workflows/research.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research
+  cancel-in-progress: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Historische data uit cache halen
+        uses: actions/cache/restore@v4
+        with:
+          path: docs/data/history_*.json
+          key: history-research-${{ github.run_id }}
+          restore-keys: history-
+      - name: Historische data bijwerken
+        run: python bot/history.py
+      - name: Walk-forward onderzoek
+        run: node research/research.js
+      - name: Rapport opslaan
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/rapport.md research/resultaten.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Onderzoeksrapport $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase --autostash
+            git push
+          fi
