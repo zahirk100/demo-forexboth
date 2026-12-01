@@ -2,12 +2,16 @@
   "bron": "kraken",
   "markt": "BTC-USD",
   "valuta_symbool": "$",
-  "interval": "1h",
+  "interval": "4h",
   "start_kapitaal": 1000,
   "fee_procent": 0.25,
   "inzet_procent": 100,
   "strategie": "ma_cross",
-  "params": {"snel": 20, "traag": 50, "rsi_max": 70},
+  "params": {
+    "snel": 40,
+    "traag": 100,
+    "rsi_max": 70
+  },
   "stop_loss_procent": 5,
   "take_profit_procent": 0
 }

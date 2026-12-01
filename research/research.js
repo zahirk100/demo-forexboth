@@ -6,7 +6,8 @@
 const fs = require('fs'), path = require('path');
 const E = require('../docs/engine.js');
 const ROOT = path.join(__dirname, '..');
-const FEE = 0.25;
+const FEE = parseFloat(process.env.FEE || '0.25');
+const SUFFIX = FEE === 0.25 ? '' : `_fee_${FEE}`;
 const SLS = [0, 3, 5, 10];
 const MONTH = 30.44 * 864e5;
 
@@ -97,7 +98,7 @@ for (const S of SETUPS) {
 
 robust.sort((x, y) => y.beter_pct - x.beter_pct || y.mediaan_extra - x.mediaan_extra);
 results.robuust_top = robust.slice(0, 25);
-fs.writeFileSync(path.join(__dirname, 'resultaten.json'), JSON.stringify(results, null, 1));
+fs.writeFileSync(path.join(__dirname, `resultaten${SUFFIX}.json`), JSON.stringify(results, null, 1));
 
 // ---------- rapport ----------
 let md = `# Onderzoek: welke strategie werkt op BTC/USD?\n\nGemaakt: ${results.gemaakt.slice(0, 16).replace('T', ' ')} UTC · fee ${FEE}% per order · startkapitaal $1000 · alles nepgeld.\n\n`;
@@ -109,5 +110,5 @@ for (const s of results.setups) {
 }
 md += `## Meest robuuste vaste instellingen\nZonder heroptimaliseren: hoe vaak versloeg deze ene set instellingen gewoon vasthouden in de testperiodes?\n\n| # | Timeframe | Instellingen | Beter dan vasth. | Mediaan extra per periode | Totaal (testperiodes) | Vasthouden | Trades |\n|---|---|---|---:|---:|---:|---:|---:|\n`;
 results.robuust_top.slice(0, 15).forEach((r, i) => { md += `| ${i + 1} | ${r.tfNaam} | ${r.label} | ${r.beter}/${r.folds} | ${fmt(r.mediaan_extra)} | ${fmt(r.totaal)} | ${fmt(r.vasthouden)} | ${r.trades} |\n`; });
-fs.writeFileSync(path.join(__dirname, 'rapport.md'), md);
+fs.writeFileSync(path.join(__dirname, `rapport${SUFFIX}.md`), md);
 console.log('\nKlaar: research/rapport.md');
