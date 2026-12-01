@@ -7,7 +7,8 @@ const fs = require('fs'), path = require('path');
 const E = require('../docs/engine.js');
 const ROOT = path.join(__dirname, '..');
 const FEE = parseFloat(process.env.FEE || '0.25');
-const SUFFIX = FEE === 0.25 ? '' : `_fee_${FEE}`;
+const RICHTING = process.env.RICHTING || 'long';
+const SUFFIX = (FEE === 0.25 ? '' : `_fee_${FEE}`) + (RICHTING === 'long' ? '' : `_${RICHTING}`);
 const SLS = [0, 3, 5, 10];
 const MONTH = 30.44 * 864e5;
 
@@ -35,7 +36,7 @@ function folds(cd, trainM, testM) {
   }
   return out;
 }
-const cfgOf = (strat, params, sl) => ({ strategie: strat, params, start_kapitaal: 1000, inzet_procent: 100, fee_procent: FEE, stop_loss_procent: sl, take_profit_procent: 0 });
+const cfgOf = (strat, params, sl) => ({ strategie: strat, params, start_kapitaal: 1000, inzet_procent: 100, fee_procent: FEE, stop_loss_procent: sl, take_profit_procent: 0, richting: RICHTING });
 const score = r => r.rendement / Math.max(r.maxdd, 1);
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const label = (k, p, sl) => `${E.STRATEGIES[k].naam} (${Object.entries(p).map(([a, b]) => `${a} ${b}`).join(', ')}, SL ${sl}%)`;
@@ -48,7 +49,7 @@ const SETUPS = [
   { tf: '1d', naam: '1 dag', cd: () => columnar(load('1d')), train: 24, test: 6 },
 ];
 
-const results = { gemaakt: new Date().toISOString(), fee_procent: FEE, setups: [] };
+const results = { gemaakt: new Date().toISOString(), fee_procent: FEE, richting: RICHTING, setups: [] };
 const robust = [];
 
 for (const S of SETUPS) {
@@ -101,7 +102,7 @@ results.robuust_top = robust.slice(0, 25);
 fs.writeFileSync(path.join(__dirname, `resultaten${SUFFIX}.json`), JSON.stringify(results, null, 1));
 
 // ---------- rapport ----------
-let md = `# Onderzoek: welke strategie werkt op BTC/USD?\n\nGemaakt: ${results.gemaakt.slice(0, 16).replace('T', ' ')} UTC · fee ${FEE}% per order · startkapitaal $1000 · alles nepgeld.\n\n`;
+let md = `# Onderzoek: welke strategie werkt op BTC/USD?\n\nGemaakt: ${results.gemaakt.slice(0, 16).replace('T', ' ')} UTC · fee ${FEE}% per order · richting: ${({ long: 'alleen kopen', short: 'alleen short', beide: 'kopen én short' })[RICHTING]} · startkapitaal $1000 · alles nepgeld.\n\n`;
 md += `**Methode (walk-forward):** optimaliseer op een trainingsvenster, test de gekozen instellingen op de periode erna die de optimalisatie niet zag, schuif op en herhaal. Uur/4-uur: 12 mnd training → 3 mnd test. Dag: 24 mnd → 6 mnd. Selectie op rendement ÷ max. daling, minimaal 3 trades.\n\n`;
 for (const s of results.setups) {
   md += `## ${s.naam} (${s.van} t/m ${s.tot}, ${s.folds.length} testperiodes)\n\n| Strategie | Walk-forward | Vasthouden | Beter dan vasthouden | Max. daling | Trades |\n|---|---:|---:|---:|---:|---:|\n`;

@@ -76,7 +76,7 @@
   function resetCache() { cache.clear(); }
 
   function signals(cd, name, p) {
-    const c = cd.c, n = c.length, buy = new Uint8Array(n), sell = new Uint8Array(n);
+    const c = cd.c, n = c.length, buy = new Uint8Array(n), sell = new Uint8Array(n), sIn = new Uint8Array(n), sOut = new Uint8Array(n);
     if (name === 'ma_cross') {
       const f = memo('sma' + p.snel, () => sma(c, p.snel)), s = memo('sma' + p.traag, () => sma(c, p.traag)), r = memo('rsi14', () => rsi(c, 14));
       for (let i = 1; i < n; i++) {
@@ -84,53 +84,62 @@
         const ok = !p.rsi_max || r[i] == null || r[i] <= p.rsi_max;
         buy[i] = f[i - 1] <= s[i - 1] && f[i] > s[i] && ok;
         sell[i] = f[i - 1] >= s[i - 1] && f[i] < s[i];
+        sIn[i] = sell[i] && (!p.rsi_max || r[i] == null || r[i] >= 100 - p.rsi_max);
+        sOut[i] = f[i - 1] <= s[i - 1] && f[i] > s[i];
       }
     } else if (name === 'rsi') {
       const r = memo('rsi' + p.periode, () => rsi(c, p.periode));
-      for (let i = 0; i < n; i++) if (r[i] != null) { buy[i] = r[i] < p.laag; sell[i] = r[i] > p.hoog; }
+      for (let i = 0; i < n; i++) if (r[i] != null) { buy[i] = sOut[i] = r[i] < p.laag; sell[i] = sIn[i] = r[i] > p.hoog; }
     } else if (name === 'bollinger') {
       const m = memo('sma' + p.periode, () => sma(c, p.periode)), sd = memo('sd' + p.periode, () => stdev(c, p.periode, m));
-      for (let i = 0; i < n; i++) if (m[i] != null) { buy[i] = c[i] < m[i] - p.k * sd[i]; sell[i] = c[i] > m[i]; }
+      for (let i = 0; i < n; i++) if (m[i] != null) { buy[i] = c[i] < m[i] - p.k * sd[i]; sell[i] = c[i] > m[i]; sIn[i] = c[i] > m[i] + p.k * sd[i]; sOut[i] = c[i] < m[i]; }
     } else if (name === 'breakout') {
       const hi = memo('hi' + p.in, () => prevExtreme(cd.h, p.in, true)), lo = memo('lo' + p.uit, () => prevExtreme(cd.l, p.uit, false));
-      for (let i = Math.max(p.in, p.uit); i < n; i++) { buy[i] = c[i] > hi[i]; sell[i] = c[i] < lo[i]; }
+      const loIn = memo('lo' + p.in, () => prevExtreme(cd.l, p.in, false)), hiOut = memo('hi' + p.uit, () => prevExtreme(cd.h, p.uit, true));
+      for (let i = Math.max(p.in, p.uit); i < n; i++) { buy[i] = c[i] > hi[i]; sell[i] = c[i] < lo[i]; sIn[i] = c[i] < loIn[i]; sOut[i] = c[i] > hiOut[i]; }
     }
-    return { buy, sell };
+    return { buy, sell, sIn, sOut };
   }
 
-  /* Simuleer van index a t/m b (inclusief), start zonder positie. */
+  /* Simuleer van index a t/m b (inclusief), start zonder positie.
+     cfg.richting: 'long' (alleen kopen, standaard; identiek aan de bot), 'short' (alleen short) of 'beide'.
+     Short = CFD-stijl: winst als de koers daalt. Swapkosten worden niet meegerekend. */
   function run(cd, cfg, a, b, wantEquity) {
-    const sig = signals(cd, cfg.strategie, cfg.params);
+    const sig = signals(cd, cfg.strategie, cfg.params), dir = cfg.richting || 'long';
     const c = cd.c, fee = cfg.fee_procent / 100, inzet = cfg.inzet_procent / 100, sl = cfg.stop_loss_procent, tp = cfg.take_profit_procent;
-    let cash = cfg.start_kapitaal, coin = 0, cost = 0, entry = null, fees = 0, peak = cash, mdd = 0, wins = 0, sells = 0, inPos = 0;
+    let cash = cfg.start_kapitaal, qty = 0, cost = 0, entry = null, pos = 0, fees = 0, peak = cash, mdd = 0, wins = 0, sells = 0, inPos = 0;
     const trades = [], eq = wantEquity ? [] : null;
+    const posValue = price => pos === 1 ? qty * price : pos === -1 ? Math.max(0, qty * (2 * entry - price)) : 0;
+    const open = (side, i, price, reason) => {
+      const spend = cash * inzet; if (spend < 1) return;
+      const f = spend * fee; qty = (spend - f) / price; cash -= spend; cost = spend; fees += f; entry = price; pos = side;
+      trades.push({ i, t: cd.t[i], type: side === 1 ? 'koop' : 'short', prijs: price, reden: reason });
+    };
+    const close = (i, price, reason) => {
+      const gross = posValue(price), f = (pos === 1 ? gross : qty * price) * fee, net = gross - f, pnl = net - cost;
+      cash += net; fees += f; sells++; if (pnl > 0) wins++;
+      trades.push({ i, t: cd.t[i], type: pos === 1 ? 'verkoop' : 'dek', prijs: price, winst: pnl, winst_pct: cost ? pnl / cost * 100 : 0, reden: reason });
+      qty = 0; cost = 0; entry = null; pos = 0;
+    };
     for (let i = a; i <= b; i++) {
       const price = c[i];
-      let act = null, reason = '';
-      if (entry !== null) {
-        if (sl && price <= entry * (1 - sl / 100)) { act = 'verkoop'; reason = 'stop-loss'; }
-        else if (tp && price >= entry * (1 + tp / 100)) { act = 'verkoop'; reason = 'take-profit'; }
-        else if (sig.sell[i]) { act = 'verkoop'; reason = 'signaal'; }
-      } else if (sig.buy[i]) { act = 'koop'; reason = 'signaal'; }
-      if (act === 'koop') {
-        const spend = cash * inzet;
-        if (spend >= 1) {
-          const f = spend * fee; coin += (spend - f) / price; cash -= spend; cost += spend; fees += f; entry = price;
-          trades.push({ i, t: cd.t[i], type: 'koop', prijs: price, reden: reason });
-        }
-      } else if (act === 'verkoop' && coin > 0) {
-        const gross = coin * price, f = gross * fee, net = gross - f, pnl = net - cost;
-        cash += net; fees += f; sells++; if (pnl > 0) wins++;
-        trades.push({ i, t: cd.t[i], type: 'verkoop', prijs: price, winst: pnl, winst_pct: cost ? pnl / cost * 100 : 0, reden: reason });
-        coin = 0; cost = 0; entry = null;
-      }
-      if (coin > 0) inPos++;
-      const v = cash + coin * price;
+      if (pos === 1) {
+        if (sl && price <= entry * (1 - sl / 100)) close(i, price, 'stop-loss');
+        else if (tp && price >= entry * (1 + tp / 100)) close(i, price, 'take-profit');
+        else if (sig.sell[i]) { close(i, price, 'signaal'); if (dir === 'beide' && sig.sIn[i]) open(-1, i, price, 'omkeren'); }
+      } else if (pos === -1) {
+        if (sl && price >= entry * (1 + sl / 100)) close(i, price, 'stop-loss');
+        else if (tp && price <= entry * (1 - tp / 100)) close(i, price, 'take-profit');
+        else if (sig.sOut[i]) { close(i, price, 'signaal'); if (dir === 'beide' && sig.buy[i]) open(1, i, price, 'omkeren'); }
+      } else if (dir !== 'short' && sig.buy[i]) open(1, i, price, 'signaal');
+      else if (dir !== 'long' && sig.sIn[i]) open(-1, i, price, 'signaal');
+      if (pos !== 0) inPos++;
+      const v = cash + posValue(price);
       if (v > peak) peak = v;
       const dd = (peak - v) / peak * 100; if (dd > mdd) mdd = dd;
       if (eq) eq.push(v);
     }
-    const end = cash + coin * c[b];
+    const end = cash + posValue(c[b]);
     return {
       rendement: (end / cfg.start_kapitaal - 1) * 100,
       vasthouden: (c[b] / c[a] - 1) * 100,

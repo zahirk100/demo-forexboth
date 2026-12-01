@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{color:var(--mute);font-weight:500}th:first-child,td:first-child,td.r{text-align:left}
 .empty{color:var(--mute);padding:30px 0;text-align:center}
-.tag{border-radius:5px;padding:1px 7px;font-size:12px}.tag.koop{background:#143524;color:var(--up)}.tag.verkoop{background:#3a1818;color:var(--down)}
+.tag{border-radius:5px;padding:1px 7px;font-size:12px}.tag.koop{background:#143524;color:var(--up)}.tag.verkoop,.tag.short{background:#3a1818;color:var(--down)}.tag.dek{background:#143524;color:var(--up)}
 .form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 select,input{font:16px system-ui;background:#0f1216;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:100%}
@@ -112,6 +112,7 @@ a{color:var(--slow)}
       <label>Timeframe<select id="fTf"><option value="1h">1 uur</option><option value="4h">4 uur</option><option value="1d">1 dag</option></select></label>
       <label>Periode<select id="fPer"><option value="182">Laatste 6 maanden</option><option value="365" selected>Laatste jaar</option><option value="730">Laatste 2 jaar</option><option value="1095">Laatste 3 jaar</option><option value="0">Alles</option></select></label>
       <label>Test-deel (ongezien)<select id="fTest"><option value="0.2">Laatste 20%</option><option value="0.3" selected>Laatste 30%</option><option value="0.4">Laatste 40%</option></select></label>
+      <label>Richting<select id="fRich"><option value="long">Alleen kopen (long)</option><option value="short">Alleen short</option><option value="beide">Kopen én short</option></select></label>
       <label>Stop-loss %<input id="fSl" type="number" min="0" step="0.5" value="5" inputmode="decimal"></label>
       <label>Take-profit %<input id="fTp" type="number" min="0" step="0.5" value="0" inputmode="decimal"></label>
       <label>Fee per order %<input id="fFee" type="number" min="0" step="0.05" value="0.25" inputmode="decimal"></label>
@@ -295,14 +296,14 @@ function readParams() { const o = {}; $('params').querySelectorAll('input').forE
 const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
 function labCfg(params, sl) {
   return {strategie: $('fStrat').value, params: params || readParams(), start_kapitaal: 1000, inzet_procent: 100,
-    fee_procent: num('fFee', 0.25), stop_loss_procent: sl ?? num('fSl', 0), take_profit_procent: num('fTp', 0)};
+    fee_procent: num('fFee', 0.25), richting: $('fRich').value, stop_loss_procent: sl ?? num('fSl', 0), take_profit_procent: num('fTp', 0)};
 }
-function saveForm() { try { localStorage.setItem('lab', JSON.stringify({s: $('fStrat').value, tf: $('fTf').value, per: $('fPer').value, test: $('fTest').value, sl: $('fSl').value, tp: $('fTp').value, fee: $('fFee').value, sc: $('fScore').value, p: readParams()})); } catch (e) {} }
+function saveForm() { try { localStorage.setItem('lab', JSON.stringify({s: $('fStrat').value, tf: $('fTf').value, per: $('fPer').value, test: $('fTest').value, rich: $('fRich').value, sl: $('fSl').value, tp: $('fTp').value, fee: $('fFee').value, sc: $('fScore').value, p: readParams()})); } catch (e) {} }
 function loadForm() {
   try {
     const f = JSON.parse(localStorage.getItem('lab') || 'null'); if (!f) return renderParams();
     $('fStrat').value = f.s; $('fTf').value = f.tf; $('fPer').value = f.per; $('fTest').value = f.test;
-    $('fSl').value = f.sl; $('fTp').value = f.tp; $('fFee').value = f.fee; $('fScore').value = f.sc; renderParams(f.p);
+    $('fRich').value = f.rich || 'long'; $('fSl').value = f.sl; $('fTp').value = f.tp; $('fFee').value = f.fee; $('fScore').value = f.sc; renderParams(f.p);
   } catch (e) { renderParams(); }
 }
 $('form').addEventListener('change', saveForm); $('params').addEventListener('change', saveForm);
@@ -369,7 +370,7 @@ function showResult(cfg) {
   const tr = E.run(d, cfg, a, s - 1), te = E.run(d, cfg, s, b), full = E.run(d, cfg, a, b, true);
   lastRun = cfg;
   $('labOut').hidden = false;
-  $('resTitle').textContent = `${S[cfg.strategie].naam} · ${$('fTf').selectedOptions[0].text} · ` + Object.entries(cfg.params).map(([k, v]) => `${k} ${v}`).join(', ') + ` · SL ${cfg.stop_loss_procent}%`;
+  $('resTitle').textContent = `${S[cfg.strategie].naam} · ${$('fTf').selectedOptions[0].text} · ` + Object.entries(cfg.params).map(([k, v]) => `${k} ${v}`).join(', ') + ` · SL ${cfg.stop_loss_procent}%` + (cfg.richting !== 'long' ? ` · ${cfg.richting === 'short' ? 'alleen short' : 'long + short'}` : '');
   $('trTitle').textContent = `Training · ${dd(d.t[a])} – ${dd(d.t[s - 1])}`;
   $('teTitle').textContent = `Test (ongezien) · ${dd(d.t[s])} – ${dd(d.t[b])}`;
   $('trRes').innerHTML = resList(tr); $('teRes').innerHTML = resList(te);
@@ -379,9 +380,9 @@ function showResult(cfg) {
   const base = demo || {};
   const conf = {bron: base.bron && base.bron !== 'simulatie' ? base.bron : 'kraken', markt: 'BTC-USD', valuta_symbool: '$', interval: $('fTf').value,
     start_kapitaal: base.instellingen?.start_kapitaal ?? 1000, fee_procent: cfg.fee_procent, inzet_procent: base.instellingen?.inzet_procent ?? 100,
-    strategie: cfg.strategie, params: cfg.params, stop_loss_procent: cfg.stop_loss_procent, take_profit_procent: cfg.take_profit_procent};
+    strategie: cfg.strategie, params: cfg.params, ...(cfg.richting !== 'long' ? {richting: cfg.richting} : {}), stop_loss_procent: cfg.stop_loss_procent, take_profit_procent: cfg.take_profit_procent};
   $('cfgOut').textContent = JSON.stringify(conf, null, 2);
-  $('copyMsg').textContent = '';
+  $('copyMsg').textContent = cfg.richting !== 'long' ? 'Let op: de demo-bot doet nu alleen long. Short werkt pas met een broker als MT5.' : '';
 }
 let labChart = null;
 function drawLab() {
