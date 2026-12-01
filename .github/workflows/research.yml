@@ -35,10 +35,12 @@ jobs:
         run: python bot/history.py
       - name: Walk-forward onderzoek (fee 0,25%)
         run: node research/research.js
-      - name: Zelfde onderzoek met lagere fees (0,1% en 0%)
+      - name: Zelfde onderzoek met lagere kosten (0,1 / 0,05 / 0,025 / 0%)
         run: |
           FEE=0.1 node research/research.js
           FEE=0 node research/research.js
+          FEE=0.05 node research/research.js
+          FEE=0.025 node research/research.js
       - name: Rapport opslaan
         run: |
           git config user.name "paper-bot"
